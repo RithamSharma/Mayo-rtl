@@ -1,0 +1,11 @@
+METRIC,AES-128 block latency,11,cycles,Measured request-to-done latency
+METRIC,SHAKE-256 empty input 64-byte output,90,cycles,Measured request-to-final-byte latency
+METRIC,KeyGen scheduler,4866,cycles,Measured with one-cycle accelerator acknowledgements
+METRIC,ExpandSK sched,8064,cycles,Measured with one-cycle accelerator acknowledgements
+METRIC,Sign scheduler,9232,cycles,Measured with one-cycle accelerator acknowledgements
+METRIC,ExpandPK sched,4351,cycles,Measured with one-cycle accelerator acknowledgements
+METRIC,Verify scheduler,4400,cycles,Measured with one-cycle accelerator acknowledgements
+METRIC,GF16 SampleSolution interface latency,1,cycles,Combinational elimination plus output register
+METRIC,DMA conflict-free latency,47,cycles,Architecture formula 5*K+2 for paper K=9
+METRIC,Transpose 64x72 TAU=1,9217,cycles,Measured load transpose and store
+/home/rithams/mayo_verilog_reference/tb/tb_benchmark.sv:95: $finish called at 402470000 (1ps)

@@ -1,0 +1,3 @@
+Vtb_round1_native_param_mayo_crypto_pkg__Slow.o: \
+ Vtb_round1_native_param_mayo_crypto_pkg__Slow.cpp \
+ Vtb_round1_native_param__pch.h

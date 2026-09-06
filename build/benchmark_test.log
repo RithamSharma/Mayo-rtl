@@ -1,0 +1,37 @@
+make[1]: Entering directory '/home/rithams/mayo_verilog_reference'
+iverilog -g2012 -Wall -s tb_crypto_cores -o build/tb_crypto_cores.vvp rtl/mayo_pkg.sv rtl/mayo_params_pkg.sv rtl/gf16_mul_masked.sv rtl/aes128_encrypt.sv rtl/aes128_ctr.sv rtl/shake256_core.sv rtl/mayo_bank_dma.sv rtl/gf16_sample_solution.sv rtl/gf16_matrix_transpose_pipelined.sv rtl/mayo_emulsifier.sv rtl/mayo_gf16_alu.sv rtl/mayo_alu_block.sv rtl/mayo_memory_wrapper.sv rtl/mayo_memory_arbiter.sv rtl/mayo_scheduler.sv rtl/gf16_matrix_transpose.sv rtl/mayo_figure1_core.sv tb/tb_crypto_cores.sv
+vvp build/tb_crypto_cores.vvp
+PASS tb_crypto_cores
+tb/tb_crypto_cores.sv:68: $finish called at 1165000 (1ps)
+iverilog -g2012 -Wall -s tb_datapath_engines -o build/tb_datapath_engines.vvp rtl/mayo_pkg.sv rtl/mayo_params_pkg.sv rtl/gf16_mul_masked.sv rtl/aes128_encrypt.sv rtl/aes128_ctr.sv rtl/shake256_core.sv rtl/mayo_bank_dma.sv rtl/gf16_sample_solution.sv rtl/gf16_matrix_transpose_pipelined.sv rtl/mayo_emulsifier.sv rtl/mayo_gf16_alu.sv rtl/mayo_alu_block.sv rtl/mayo_memory_wrapper.sv rtl/mayo_memory_arbiter.sv rtl/mayo_scheduler.sv rtl/gf16_matrix_transpose.sv rtl/mayo_figure1_core.sv tb/tb_datapath_engines.sv
+rtl/gf16_sample_solution.sv:31: warning: @* is sensitive to all 8 words in array 'aug'.
+rtl/gf16_sample_solution.sv:40: warning: @* is sensitive to all 8 words in array 'aug'.
+rtl/gf16_sample_solution.sv:45: warning: @* is sensitive to all 8 words in array 'aug'.
+rtl/gf16_sample_solution.sv:45: warning: @* is sensitive to all 8 words in array 'aug'.
+rtl/gf16_sample_solution.sv:47: warning: @* is sensitive to all 8 words in array 'aug'.
+rtl/gf16_sample_solution.sv:48: warning: @* is sensitive to all 8 words in array 'aug'.
+rtl/gf16_sample_solution.sv:50: warning: @* is sensitive to all 8 words in array 'aug'.
+rtl/gf16_sample_solution.sv:53: warning: @* is sensitive to all 8 words in array 'aug'.
+rtl/gf16_sample_solution.sv:53: warning: @* is sensitive to all 8 words in array 'aug'.
+rtl/gf16_sample_solution.sv:61: warning: @* is sensitive to all 2 words in array 'pivot_col'.
+rtl/gf16_sample_solution.sv:61: warning: @* is sensitive to all 3 words in array 'candidate'.
+rtl/gf16_sample_solution.sv:61: warning: @* is sensitive to all 8 words in array 'aug'.
+rtl/gf16_sample_solution.sv:61: warning: @* is sensitive to all 2 words in array 'pivot_col'.
+rtl/gf16_sample_solution.sv:66: warning: @* is sensitive to all 3 words in array 'candidate'.
+rtl/gf16_matrix_transpose_pipelined.sv:33: warning: @* is sensitive to all 6 words in array 'matrix_q'.
+vvp build/tb_datapath_engines.vvp
+PASS tb_datapath_engines
+tb/tb_datapath_engines.sv:56: $finish called at 115000 (1ps)
+iverilog -g2012 -Wall -s tb_bank_dma -o build/tb_bank_dma.vvp rtl/mayo_pkg.sv rtl/mayo_params_pkg.sv rtl/gf16_mul_masked.sv rtl/aes128_encrypt.sv rtl/aes128_ctr.sv rtl/shake256_core.sv rtl/mayo_bank_dma.sv rtl/gf16_sample_solution.sv rtl/gf16_matrix_transpose_pipelined.sv rtl/mayo_emulsifier.sv rtl/mayo_gf16_alu.sv rtl/mayo_alu_block.sv rtl/mayo_memory_wrapper.sv rtl/mayo_memory_arbiter.sv rtl/mayo_scheduler.sv rtl/gf16_matrix_transpose.sv rtl/mayo_figure1_core.sv tb/tb_bank_dma.sv
+vvp build/tb_bank_dma.vvp
+PASS tb_bank_dma
+tb/tb_bank_dma.sv:56: $finish called at 270000 (1ps)
+iverilog -g2012 -Wall -s tb_gf16_alu -o build/tb_gf16_alu.vvp rtl/mayo_pkg.sv rtl/mayo_params_pkg.sv rtl/gf16_mul_masked.sv rtl/aes128_encrypt.sv rtl/aes128_ctr.sv rtl/shake256_core.sv rtl/mayo_bank_dma.sv rtl/gf16_sample_solution.sv rtl/gf16_matrix_transpose_pipelined.sv rtl/mayo_emulsifier.sv rtl/mayo_gf16_alu.sv rtl/mayo_alu_block.sv rtl/mayo_memory_wrapper.sv rtl/mayo_memory_arbiter.sv rtl/mayo_scheduler.sv rtl/gf16_matrix_transpose.sv rtl/mayo_figure1_core.sv tb/tb_gf16_alu.sv
+vvp build/tb_gf16_alu.vvp
+PASS tb_gf16_alu
+tb/tb_gf16_alu.sv:103: $finish called at 4205000 (1ps)
+iverilog -g2012 -Wall -s tb_figure1_core -o build/tb_figure1_core.vvp rtl/mayo_pkg.sv rtl/mayo_params_pkg.sv rtl/gf16_mul_masked.sv rtl/aes128_encrypt.sv rtl/aes128_ctr.sv rtl/shake256_core.sv rtl/mayo_bank_dma.sv rtl/gf16_sample_solution.sv rtl/gf16_matrix_transpose_pipelined.sv rtl/mayo_emulsifier.sv rtl/mayo_gf16_alu.sv rtl/mayo_alu_block.sv rtl/mayo_memory_wrapper.sv rtl/mayo_memory_arbiter.sv rtl/mayo_scheduler.sv rtl/gf16_matrix_transpose.sv rtl/mayo_figure1_core.sv tb/tb_figure1_core.sv
+vvp build/tb_figure1_core.vvp
+PASS tb_figure1_core
+tb/tb_figure1_core.sv:113: $finish called at 1620000 (1ps)
+make[1]: Leaving directory '/home/rithams/mayo_verilog_reference'

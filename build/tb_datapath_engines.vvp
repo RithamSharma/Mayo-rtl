@@ -1,0 +1,1648 @@
+#! /usr/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0-dirty)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/lib/ivl/system.vpi";
+:vpi_module "/usr/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/ivl/va_math.vpi";
+:vpi_module "/usr/lib/ivl/v2009.vpi";
+S_0x558089f046e0 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0x558089ed5e60 .scope package, "mayo_params_pkg" "mayo_params_pkg" 3 2;
+ .timescale -9 -12;
+P_0x558089fa31f0 .param/l "PROFILE_MAYO1" 1 3 6, +C4<00000000000000000000000000000001>;
+P_0x558089fa3230 .param/l "PROFILE_MAYO2" 1 3 6, +C4<00000000000000000000000000000010>;
+P_0x558089fa3270 .param/l "PROFILE_MAYO3" 1 3 6, +C4<00000000000000000000000000000011>;
+P_0x558089fa32b0 .param/l "PROFILE_MAYO5" 1 3 6, +C4<00000000000000000000000000000100>;
+P_0x558089fa32f0 .param/l "PROFILE_PAPER_MAYO1" 1 3 5, +C4<00000000000000000000000000000000>;
+S_0x558089f1ddf0 .scope autofunction.vec4.s16, "mayo_f_tail" "mayo_f_tail" 3 20, 3 20 0, S_0x558089ed5e60;
+ .timescale -9 -12;
+; Variable mayo_f_tail is vec4 return value of scope S_0x558089f1ddf0
+v0x55808a00f3f0_0 .var/i "p", 31 0;
+TD_mayo_params_pkg.mayo_f_tail ;
+    %load/vec4 v0x55808a00f3f0_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/u;
+    %jmp/1 T_0.0, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 32;
+    %cmp/u;
+    %jmp/1 T_0.1, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 32;
+    %cmp/u;
+    %jmp/1 T_0.2, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 32;
+    %cmp/u;
+    %jmp/1 T_0.3, 6;
+    %pushi/vec4 6148, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to mayo_f_tail (store_vec4_to_lval)
+    %jmp T_0.5;
+T_0.0 ;
+    %pushi/vec4 33288, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to mayo_f_tail (store_vec4_to_lval)
+    %jmp T_0.5;
+T_0.1 ;
+    %pushi/vec4 280, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to mayo_f_tail (store_vec4_to_lval)
+    %jmp T_0.5;
+T_0.2 ;
+    %pushi/vec4 33288, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to mayo_f_tail (store_vec4_to_lval)
+    %jmp T_0.5;
+T_0.3 ;
+    %pushi/vec4 28936, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to mayo_f_tail (store_vec4_to_lval)
+    %jmp T_0.5;
+T_0.5 ;
+    %pop/vec4 1;
+    %end;
+S_0x55808a01ed40 .scope autofunction.vec4.u32, "mayo_k" "mayo_k" 3 16, 3 16 0, S_0x558089ed5e60;
+ .timescale -9 -12;
+; Variable mayo_k is vec4 return value of scope S_0x55808a01ed40
+v0x55808a0112f0_0 .var/i "p", 31 0;
+TD_mayo_params_pkg.mayo_k ;
+    %load/vec4 v0x55808a0112f0_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/u;
+    %jmp/1 T_1.6, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 32;
+    %cmp/u;
+    %jmp/1 T_1.7, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 32;
+    %cmp/u;
+    %jmp/1 T_1.8, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 32;
+    %cmp/u;
+    %jmp/1 T_1.9, 6;
+    %pushi/vec4 12, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_k (store_vec4_to_lval)
+    %jmp T_1.11;
+T_1.6 ;
+    %pushi/vec4 9, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_k (store_vec4_to_lval)
+    %jmp T_1.11;
+T_1.7 ;
+    %pushi/vec4 10, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_k (store_vec4_to_lval)
+    %jmp T_1.11;
+T_1.8 ;
+    %pushi/vec4 4, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_k (store_vec4_to_lval)
+    %jmp T_1.11;
+T_1.9 ;
+    %pushi/vec4 11, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_k (store_vec4_to_lval)
+    %jmp T_1.11;
+T_1.11 ;
+    %pop/vec4 1;
+    %end;
+S_0x55808a01efc0 .scope autofunction.vec4.u32, "mayo_m" "mayo_m" 3 10, 3 10 0, S_0x558089ed5e60;
+ .timescale -9 -12;
+; Variable mayo_m is vec4 return value of scope S_0x55808a01efc0
+v0x55808a00b3f0_0 .var/i "p", 31 0;
+TD_mayo_params_pkg.mayo_m ;
+    %load/vec4 v0x55808a00b3f0_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/u;
+    %jmp/1 T_2.12, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 32;
+    %cmp/u;
+    %jmp/1 T_2.13, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 32;
+    %cmp/u;
+    %jmp/1 T_2.14, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 32;
+    %cmp/u;
+    %jmp/1 T_2.15, 6;
+    %pushi/vec4 142, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_m (store_vec4_to_lval)
+    %jmp T_2.17;
+T_2.12 ;
+    %pushi/vec4 64, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_m (store_vec4_to_lval)
+    %jmp T_2.17;
+T_2.13 ;
+    %pushi/vec4 78, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_m (store_vec4_to_lval)
+    %jmp T_2.17;
+T_2.14 ;
+    %pushi/vec4 64, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_m (store_vec4_to_lval)
+    %jmp T_2.17;
+T_2.15 ;
+    %pushi/vec4 108, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_m (store_vec4_to_lval)
+    %jmp T_2.17;
+T_2.17 ;
+    %pop/vec4 1;
+    %end;
+S_0x55808a01f220 .scope autofunction.vec4.u32, "mayo_n" "mayo_n" 3 7, 3 7 0, S_0x558089ed5e60;
+ .timescale -9 -12;
+; Variable mayo_n is vec4 return value of scope S_0x55808a01f220
+v0x55808a01f460_0 .var/i "p", 31 0;
+TD_mayo_params_pkg.mayo_n ;
+    %load/vec4 v0x55808a01f460_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/u;
+    %jmp/1 T_3.18, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 32;
+    %cmp/u;
+    %jmp/1 T_3.19, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 32;
+    %cmp/u;
+    %jmp/1 T_3.20, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 32;
+    %cmp/u;
+    %jmp/1 T_3.21, 6;
+    %pushi/vec4 154, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_n (store_vec4_to_lval)
+    %jmp T_3.23;
+T_3.18 ;
+    %pushi/vec4 66, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_n (store_vec4_to_lval)
+    %jmp T_3.23;
+T_3.19 ;
+    %pushi/vec4 86, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_n (store_vec4_to_lval)
+    %jmp T_3.23;
+T_3.20 ;
+    %pushi/vec4 81, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_n (store_vec4_to_lval)
+    %jmp T_3.23;
+T_3.21 ;
+    %pushi/vec4 118, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_n (store_vec4_to_lval)
+    %jmp T_3.23;
+T_3.23 ;
+    %pop/vec4 1;
+    %end;
+S_0x55808a01f540 .scope autofunction.vec4.u32, "mayo_o" "mayo_o" 3 13, 3 13 0, S_0x558089ed5e60;
+ .timescale -9 -12;
+; Variable mayo_o is vec4 return value of scope S_0x55808a01f540
+v0x55808a01f870_0 .var/i "p", 31 0;
+TD_mayo_params_pkg.mayo_o ;
+    %load/vec4 v0x55808a01f870_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/u;
+    %jmp/1 T_4.24, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 32;
+    %cmp/u;
+    %jmp/1 T_4.25, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 32;
+    %cmp/u;
+    %jmp/1 T_4.26, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 32;
+    %cmp/u;
+    %jmp/1 T_4.27, 6;
+    %pushi/vec4 12, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_o (store_vec4_to_lval)
+    %jmp T_4.29;
+T_4.24 ;
+    %pushi/vec4 8, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_o (store_vec4_to_lval)
+    %jmp T_4.29;
+T_4.25 ;
+    %pushi/vec4 8, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_o (store_vec4_to_lval)
+    %jmp T_4.29;
+T_4.26 ;
+    %pushi/vec4 17, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_o (store_vec4_to_lval)
+    %jmp T_4.29;
+T_4.27 ;
+    %pushi/vec4 10, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to mayo_o (store_vec4_to_lval)
+    %jmp T_4.29;
+T_4.29 ;
+    %pop/vec4 1;
+    %end;
+S_0x558089fa3480 .scope package, "mayo_pkg" "mayo_pkg" 4 2;
+ .timescale -9 -12;
+P_0x558089ed5ff0 .param/l "GF16_POLY" 1 4 3, C4<10011>;
+P_0x558089ed6030 .param/l "STAGE_KECCAK" 1 4 36, C4<0011>;
+P_0x558089ed6070 .param/l "STAGE_PRNG" 1 4 35, C4<0010>;
+enum0x558089e77d20 .enum4 (3)
+   "ALU_ADD" 3'b000,
+   "ALU_MUL" 3'b001,
+   "ALU_MAC" 3'b010,
+   "ALU_BMAC" 3'b011,
+   "ALU_EMULSIFY" 3'b100
+ ;
+enum0x558089e88680 .enum4 (3)
+   "CMD_KEYGEN" 3'b000,
+   "CMD_EXPAND_SK" 3'b001,
+   "CMD_SIGN" 3'b010,
+   "CMD_EXPAND_PK" 3'b011,
+   "CMD_VERIFY" 3'b100
+ ;
+enum0x558089e88fc0 .enum4 (4)
+   "STAGE_IDLE" 4'b0000,
+   "STAGE_IO" 4'b0001,
+   "STAGE_AES" 4'b0010,
+   "STAGE_SHAKE" 4'b0011,
+   "STAGE_TRANSPOSE" 4'b0100,
+   "STAGE_ENCODE" 4'b0101,
+   "STAGE_DECODE" 4'b0110,
+   "STAGE_ALU" 4'b0111,
+   "STAGE_SOLVE" 4'b1000,
+   "STAGE_COMPARE" 4'b1001,
+   "STAGE_ZEROIZE" 4'b1010,
+   "STAGE_RANDOM" 4'b1011
+ ;
+enum0x558089e8a390 .enum4 (6)
+   "UOP_NOP" 6'b000000,
+   "UOP_RANDOM_SEED" 6'b000001,
+   "UOP_SHAKE_EXPAND_SK" 6'b000010,
+   "UOP_AES_EXPAND_P" 6'b000011,
+   "UOP_COMPUTE_P3" 6'b000100,
+   "UOP_ENCODE_PK" 6'b000101,
+   "UOP_COMPUTE_L" 6'b000110,
+   "UOP_HASH_MESSAGE" 6'b000111,
+   "UOP_HASH_SALT" 6'b001000,
+   "UOP_HASH_TARGET" 6'b001001,
+   "UOP_SAMPLE_VR" 6'b001010,
+   "UOP_COMPUTE_M_VPV" 6'b001011,
+   "UOP_COMPUTE_RHS_A" 6'b001100,
+   "UOP_TRANSPOSE_A" 6'b001101,
+   "UOP_SAMPLE_SOLUTION" 6'b001110,
+   "UOP_COMPUTE_SIGNATURE" 6'b001111,
+   "UOP_ENCODE_SIGNATURE" 6'b010000,
+   "UOP_DECODE_SIGNATURE" 6'b010001,
+   "UOP_EVAL_PUBLIC_MAP" 6'b010010,
+   "UOP_COMPARE_TARGET" 6'b010011,
+   "UOP_ZEROIZE" 6'b010100
+ ;
+S_0x55808a01f990 .scope autofunction.vec4.s4, "gf16_add" "gf16_add" 4 47, 4 47 0, S_0x558089fa3480;
+ .timescale -9 -12;
+v0x55808a01fb70_0 .var "a", 3 0;
+v0x55808a01fc50_0 .var "b", 3 0;
+; Variable gf16_add is vec4 return value of scope S_0x55808a01f990
+TD_mayo_pkg.gf16_add ;
+    %load/vec4 v0x55808a01fb70_0;
+    %load/vec4 v0x55808a01fc50_0;
+    %xor;
+    %ret/vec4 0, 0, 4;  Assign to gf16_add (store_vec4_to_lval)
+    %end;
+S_0x55808a01fdf0 .scope autofunction.vec4.s4, "gf16_inv" "gf16_inv" 4 76, 4 76 0, S_0x558089fa3480;
+ .timescale -9 -12;
+v0x55808a01fff0_0 .var "a", 3 0;
+v0x55808a0200d0_0 .var "a2", 3 0;
+v0x55808a0201b0_0 .var "a4", 3 0;
+v0x55808a020270_0 .var "a8", 3 0;
+; Variable gf16_inv is vec4 return value of scope S_0x55808a01fdf0
+TD_mayo_pkg.gf16_inv ;
+    %alloc S_0x55808a020480;
+    %load/vec4 v0x55808a01fff0_0;
+    %load/vec4 v0x55808a01fff0_0;
+    %store/vec4 v0x55808a020740_0, 0, 4;
+    %store/vec4 v0x55808a020660_0, 0, 4;
+    %callf/vec4 TD_mayo_pkg.gf16_mul, S_0x55808a020480;
+    %free S_0x55808a020480;
+    %store/vec4 v0x55808a0200d0_0, 0, 4;
+    %alloc S_0x55808a020480;
+    %load/vec4 v0x55808a0200d0_0;
+    %load/vec4 v0x55808a0200d0_0;
+    %store/vec4 v0x55808a020740_0, 0, 4;
+    %store/vec4 v0x55808a020660_0, 0, 4;
+    %callf/vec4 TD_mayo_pkg.gf16_mul, S_0x55808a020480;
+    %free S_0x55808a020480;
+    %store/vec4 v0x55808a0201b0_0, 0, 4;
+    %alloc S_0x55808a020480;
+    %load/vec4 v0x55808a0201b0_0;
+    %load/vec4 v0x55808a0201b0_0;
+    %store/vec4 v0x55808a020740_0, 0, 4;
+    %store/vec4 v0x55808a020660_0, 0, 4;
+    %callf/vec4 TD_mayo_pkg.gf16_mul, S_0x55808a020480;
+    %free S_0x55808a020480;
+    %store/vec4 v0x55808a020270_0, 0, 4;
+    %alloc S_0x55808a020480;
+    %alloc S_0x55808a020480;
+    %load/vec4 v0x55808a020270_0;
+    %load/vec4 v0x55808a0201b0_0;
+    %store/vec4 v0x55808a020740_0, 0, 4;
+    %store/vec4 v0x55808a020660_0, 0, 4;
+    %callf/vec4 TD_mayo_pkg.gf16_mul, S_0x55808a020480;
+    %free S_0x55808a020480;
+    %load/vec4 v0x55808a0200d0_0;
+    %store/vec4 v0x55808a020740_0, 0, 4;
+    %store/vec4 v0x55808a020660_0, 0, 4;
+    %callf/vec4 TD_mayo_pkg.gf16_mul, S_0x55808a020480;
+    %free S_0x55808a020480;
+    %ret/vec4 0, 0, 4;  Assign to gf16_inv (store_vec4_to_lval)
+    %end;
+S_0x55808a020480 .scope autofunction.vec4.s4, "gf16_mul" "gf16_mul" 4 54, 4 54 0, S_0x558089fa3480;
+ .timescale -9 -12;
+v0x55808a020660_0 .var "a", 3 0;
+v0x55808a020740_0 .var "b", 3 0;
+; Variable gf16_mul is vec4 return value of scope S_0x55808a020480
+v0x55808a0208e0_0 .var/i "i", 31 0;
+v0x55808a0209c0_0 .var "product", 7 0;
+TD_mayo_pkg.gf16_mul ;
+    %pushi/vec4 0, 0, 8;
+    %store/vec4 v0x55808a0209c0_0, 0, 8;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a0208e0_0, 0, 32;
+T_7.30 ; Top of for-loop
+    %load/vec4 v0x55808a0208e0_0;
+    %cmpi/s 4, 0, 32;
+	  %jmp/0xz T_7.31, 5;
+    %load/vec4 v0x55808a020740_0;
+    %load/vec4 v0x55808a0208e0_0;
+    %part/s 1;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_7.33, 8;
+    %load/vec4 v0x55808a0209c0_0;
+    %pushi/vec4 0, 0, 4;
+    %load/vec4 v0x55808a020660_0;
+    %concat/vec4; draw_concat_vec4
+    %load/vec4 v0x55808a0208e0_0;
+    %ix/vec4 4;
+    %shiftl 4;
+    %xor;
+    %store/vec4 v0x55808a0209c0_0, 0, 8;
+T_7.33 ;
+T_7.32 ; for-loop step statement
+    %load/vec4 v0x55808a0208e0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a0208e0_0, 0, 32;
+    %jmp T_7.30;
+T_7.31 ; for-loop exit label
+    %pushi/vec4 7, 0, 32;
+    %store/vec4 v0x55808a0208e0_0, 0, 32;
+T_7.35 ; Top of for-loop
+    %load/vec4 v0x55808a0208e0_0;
+    %cmpi/s 4, 0, 32;
+    %flag_inv 5; GE is !LT
+	  %jmp/0xz T_7.36, 5;
+    %load/vec4 v0x55808a0209c0_0;
+    %load/vec4 v0x55808a0208e0_0;
+    %part/s 1;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_7.38, 8;
+    %pushi/vec4 0, 0, 1;
+    %ix/getv/s 4, v0x55808a0208e0_0;
+    %store/vec4 v0x55808a0209c0_0, 4, 1;
+    %load/vec4 v0x55808a0209c0_0;
+    %load/vec4 v0x55808a0208e0_0;
+    %subi 3, 0, 32;
+    %part/s 1;
+    %pushi/vec4 1, 0, 1;
+    %xor;
+    %load/vec4 v0x55808a0208e0_0;
+    %subi 3, 0, 32;
+    %ix/vec4/s 4;
+    %store/vec4 v0x55808a0209c0_0, 4, 1;
+    %load/vec4 v0x55808a0209c0_0;
+    %load/vec4 v0x55808a0208e0_0;
+    %subi 4, 0, 32;
+    %part/s 1;
+    %pushi/vec4 1, 0, 1;
+    %xor;
+    %load/vec4 v0x55808a0208e0_0;
+    %subi 4, 0, 32;
+    %ix/vec4/s 4;
+    %store/vec4 v0x55808a0209c0_0, 4, 1;
+T_7.38 ;
+T_7.37 ; for-loop step statement
+    %load/vec4 v0x55808a0208e0_0;
+    %subi 1, 0, 32;
+    %store/vec4 v0x55808a0208e0_0, 0, 32;
+    %jmp T_7.35;
+T_7.36 ; for-loop exit label
+    %load/vec4 v0x55808a0209c0_0;
+    %parti/s 4, 0, 2;
+    %ret/vec4 0, 0, 4;  Assign to gf16_mul (store_vec4_to_lval)
+    %end;
+S_0x558089e9c430 .scope module, "tb_datapath_engines" "tb_datapath_engines" 5 2;
+ .timescale -9 -12;
+P_0x558089e9c5c0 .param/l "C" 1 5 4, +C4<00000000000000000000000000000011>;
+P_0x558089e9c600 .param/l "R" 1 5 4, +C4<00000000000000000000000000000010>;
+P_0x558089e9c640 .param/l "TAU" 1 5 4, +C4<00000000000000000000000000000010>;
+v0x55808a0247b0_0 .var "clk", 0 0;
+v0x55808a024870 .array "got", 5 0, 3 0;
+v0x55808a024930_0 .var/i "i", 31 0;
+v0x55808a0249f0_0 .var "mat", 23 0;
+v0x55808a024ae0_0 .var/i "n", 31 0;
+v0x55808a024bf0_0 .var "randv", 11 0;
+v0x55808a024cb0_0 .var "rst_n", 0 0;
+v0x55808a024da0_0 .net "solution", 11 0, v0x55808a0224d0_0;  1 drivers
+v0x55808a024e40_0 .net "solve_busy", 0 0, v0x55808a0212a0_0;  1 drivers
+v0x55808a024f10_0 .net "solve_done", 0 0, v0x55808a021750_0;  1 drivers
+v0x55808a024fe0_0 .net "solve_fault", 0 0, v0x55808a0218f0_0;  1 drivers
+v0x55808a0250b0_0 .net "solve_ok", 0 0, v0x55808a0225b0_0;  1 drivers
+v0x55808a025180_0 .var "solve_start", 0 0;
+v0x55808a025250_0 .net "tr_busy", 0 0, L_0x55808a025d50;  1 drivers
+v0x55808a025320_0 .net "tr_done", 0 0, v0x55808a023750_0;  1 drivers
+v0x55808a0253f0_0 .var "tr_in", 7 0;
+v0x55808a0254c0_0 .var "tr_in_lanes", 1 0;
+v0x55808a0256a0_0 .net "tr_in_ready", 0 0, L_0x55808a025e40;  1 drivers
+v0x55808a025770_0 .var "tr_in_valid", 0 0;
+v0x55808a025840_0 .net "tr_out", 7 0, v0x55808a023e90_0;  1 drivers
+v0x55808a025910_0 .net "tr_out_lanes", 1 0, v0x55808a024080_0;  1 drivers
+v0x55808a0259e0_0 .var "tr_out_ready", 0 0;
+v0x55808a025ab0_0 .net "tr_out_valid", 0 0, L_0x55808a025fd0;  1 drivers
+v0x55808a025b80_0 .var "tr_start", 0 0;
+v0x55808a025c50_0 .var "y", 7 0;
+E_0x558089ecb4d0 .event posedge, v0x55808a021560_0;
+E_0x558089ecc6a0 .event negedge, v0x55808a021560_0;
+S_0x55808a020b50 .scope module, "u_solve" "gf16_sample_solution" 5 16, 6 5 0, S_0x558089e9c430;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk_i";
+    .port_info 1 /INPUT 1 "rst_ni";
+    .port_info 2 /INPUT 1 "start_i";
+    .port_info 3 /INPUT 24 "matrix_i";
+    .port_info 4 /INPUT 8 "y_i";
+    .port_info 5 /INPUT 12 "randomizer_i";
+    .port_info 6 /OUTPUT 12 "solution_o";
+    .port_info 7 /OUTPUT 1 "busy_o";
+    .port_info 8 /OUTPUT 1 "done_o";
+    .port_info 9 /OUTPUT 1 "solvable_o";
+    .port_info 10 /OUTPUT 1 "fault_o";
+P_0x558089f80b30 .param/l "COLS" 0 6 7, +C4<00000000000000000000000000000011>;
+P_0x558089f80b70 .param/l "ROWS" 0 6 6, +C4<00000000000000000000000000000010>;
+v0x55808a021070 .array "aug", 7 0, 3 0;
+v0x55808a0212a0_0 .var "busy_o", 0 0;
+v0x55808a021360_0 .var/i "c", 31 0;
+v0x55808a021420 .array "candidate", 2 0, 3 0;
+v0x55808a021560_0 .net "clk_i", 0 0, v0x55808a0247b0_0;  1 drivers
+v0x55808a021670_0 .var/i "col", 31 0;
+v0x55808a021750_0 .var "done_o", 0 0;
+v0x55808a021810_0 .var "factor", 3 0;
+v0x55808a0218f0_0 .var "fault_o", 0 0;
+v0x55808a0219b0_0 .var "found", 0 0;
+v0x55808a021a70_0 .var "inv", 3 0;
+v0x55808a021b50_0 .net "matrix_i", 23 0, v0x55808a0249f0_0;  1 drivers
+v0x55808a021c30 .array/i "pivot_col", 1 0, 31 0;
+v0x55808a021d50_0 .var/i "pivot_row", 31 0;
+v0x55808a021e30_0 .net "randomizer_i", 11 0, v0x55808a024bf0_0;  1 drivers
+v0x55808a021f10_0 .var "rank_ok", 0 0;
+v0x55808a021fd0_0 .var "residual", 3 0;
+v0x55808a0220b0_0 .var "residual_ok", 0 0;
+v0x55808a022170_0 .var/i "row", 31 0;
+v0x55808a022250_0 .net "rst_ni", 0 0, v0x55808a024cb0_0;  1 drivers
+v0x55808a022310_0 .var/i "scan", 31 0;
+v0x55808a0223f0_0 .var/i "selected", 31 0;
+v0x55808a0224d0_0 .var "solution_o", 11 0;
+v0x55808a0225b0_0 .var "solvable_o", 0 0;
+v0x55808a022670_0 .net "start_i", 0 0, v0x55808a025180_0;  1 drivers
+v0x55808a022730_0 .var "tmp", 3 0;
+v0x55808a022810_0 .net "y_i", 7 0, v0x55808a025c50_0;  1 drivers
+v0x55808a0228f0_0 .var "yr", 3 0;
+E_0x558089eccfc0/0 .event negedge, v0x55808a022250_0;
+E_0x558089eccfc0/1 .event posedge, v0x55808a021560_0;
+E_0x558089eccfc0 .event/or E_0x558089eccfc0/0, E_0x558089eccfc0/1;
+v0x55808a021070_0 .array/port v0x55808a021070, 0;
+E_0x558089ecc9c0/0 .event anyedge, v0x55808a022810_0, v0x55808a021b50_0, v0x55808a0228f0_0, v0x55808a021070_0;
+v0x55808a021070_1 .array/port v0x55808a021070, 1;
+v0x55808a021070_2 .array/port v0x55808a021070, 2;
+v0x55808a021070_3 .array/port v0x55808a021070, 3;
+v0x55808a021070_4 .array/port v0x55808a021070, 4;
+E_0x558089ecc9c0/1 .event anyedge, v0x55808a021070_1, v0x55808a021070_2, v0x55808a021070_3, v0x55808a021070_4;
+v0x55808a021070_5 .array/port v0x55808a021070, 5;
+v0x55808a021070_6 .array/port v0x55808a021070, 6;
+v0x55808a021070_7 .array/port v0x55808a021070, 7;
+E_0x558089ecc9c0/2 .event anyedge, v0x55808a021070_5, v0x55808a021070_6, v0x55808a021070_7, v0x55808a021e30_0;
+E_0x558089ecc9c0/3 .event anyedge, v0x55808a021d50_0, v0x55808a0219b0_0, v0x55808a0223f0_0, v0x55808a022730_0;
+v0x55808a021c30_0 .array/port v0x55808a021c30, 0;
+v0x55808a021c30_1 .array/port v0x55808a021c30, 1;
+E_0x558089ecc9c0/4 .event anyedge, v0x55808a021a70_0, v0x55808a021810_0, v0x55808a021c30_0, v0x55808a021c30_1;
+v0x55808a021420_0 .array/port v0x55808a021420, 0;
+v0x55808a021420_1 .array/port v0x55808a021420, 1;
+v0x55808a021420_2 .array/port v0x55808a021420, 2;
+E_0x558089ecc9c0/5 .event anyedge, v0x55808a021420_0, v0x55808a021420_1, v0x55808a021420_2, v0x55808a021fd0_0;
+E_0x558089ecc9c0 .event/or E_0x558089ecc9c0/0, E_0x558089ecc9c0/1, E_0x558089ecc9c0/2, E_0x558089ecc9c0/3, E_0x558089ecc9c0/4, E_0x558089ecc9c0/5;
+S_0x55808a022b30 .scope module, "u_tr" "gf16_matrix_transpose_pipelined" 5 20, 7 4 0, S_0x558089e9c430;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk_i";
+    .port_info 1 /INPUT 1 "rst_ni";
+    .port_info 2 /INPUT 1 "start_i";
+    .port_info 3 /INPUT 1 "in_valid_i";
+    .port_info 4 /OUTPUT 1 "in_ready_o";
+    .port_info 5 /INPUT 8 "in_data_i";
+    .port_info 6 /INPUT 2 "in_lane_valid_i";
+    .port_info 7 /OUTPUT 1 "out_valid_o";
+    .port_info 8 /INPUT 1 "out_ready_i";
+    .port_info 9 /OUTPUT 8 "out_data_o";
+    .port_info 10 /OUTPUT 2 "out_lane_valid_o";
+    .port_info 11 /OUTPUT 1 "busy_o";
+    .port_info 12 /OUTPUT 1 "done_o";
+P_0x55808a00bbc0 .param/l "COLS" 0 7 5, +C4<00000000000000000000000000000011>;
+P_0x55808a00bc00 .param/l "COUNT_W" 0 7 6, +C4<00000000000000000000000000000011>;
+P_0x55808a00bc40 .param/l "ROWS" 0 7 5, +C4<00000000000000000000000000000010>;
+P_0x55808a00bc80 .param/l "TAU" 0 7 5, +C4<00000000000000000000000000000010>;
+enum0x558089fe4e30 .enum4 (2)
+   "T_IDLE" 2'b00,
+   "T_LOAD" 2'b01,
+   "T_STORE" 2'b10
+ ;
+L_0x7f3d9df86018 .functor BUFT 1, C4<00>, C4<0>, C4<0>, C4<0>;
+v0x55808a023050_0 .net/2u *"_ivl_0", 1 0, L_0x7f3d9df86018;  1 drivers
+L_0x7f3d9df86060 .functor BUFT 1, C4<01>, C4<0>, C4<0>, C4<0>;
+v0x55808a023150_0 .net/2u *"_ivl_4", 1 0, L_0x7f3d9df86060;  1 drivers
+L_0x7f3d9df860a8 .functor BUFT 1, C4<10>, C4<0>, C4<0>, C4<0>;
+v0x55808a023230_0 .net/2u *"_ivl_8", 1 0, L_0x7f3d9df860a8;  1 drivers
+v0x55808a023320_0 .var/i "accepted", 31 0;
+v0x55808a023400_0 .net "busy_o", 0 0, L_0x55808a025d50;  alias, 1 drivers
+v0x55808a023510_0 .net "clk_i", 0 0, v0x55808a0247b0_0;  alias, 1 drivers
+v0x55808a0235b0_0 .var/i "col", 31 0;
+v0x55808a023670_0 .var "count_q", 2 0;
+v0x55808a023750_0 .var "done_o", 0 0;
+v0x55808a023810_0 .var/i "idx", 31 0;
+v0x55808a0238f0_0 .net "in_data_i", 7 0, v0x55808a0253f0_0;  1 drivers
+v0x55808a0239d0_0 .net "in_lane_valid_i", 1 0, v0x55808a0254c0_0;  1 drivers
+v0x55808a023ab0_0 .net "in_ready_o", 0 0, L_0x55808a025e40;  alias, 1 drivers
+v0x55808a023b70_0 .net "in_valid_i", 0 0, v0x55808a025770_0;  1 drivers
+v0x55808a023c30_0 .var/i "lane", 31 0;
+v0x55808a023d10 .array "matrix_q", 5 0, 3 0;
+v0x55808a023e90_0 .var "out_data_o", 7 0;
+v0x55808a024080_0 .var "out_lane_valid_o", 1 0;
+v0x55808a024160_0 .net "out_ready_i", 0 0, v0x55808a0259e0_0;  1 drivers
+v0x55808a024220_0 .net "out_valid_o", 0 0, L_0x55808a025fd0;  alias, 1 drivers
+v0x55808a0242e0_0 .var/i "row", 31 0;
+v0x55808a0243c0_0 .net "rst_ni", 0 0, v0x55808a024cb0_0;  alias, 1 drivers
+v0x55808a024490_0 .net "start_i", 0 0, v0x55808a025b80_0;  1 drivers
+v0x55808a024530_0 .var "state_q", 1 0;
+E_0x558089ecac60/0 .event anyedge, v0x55808a023670_0, v0x55808a023810_0, v0x55808a0242e0_0, v0x55808a0235b0_0;
+v0x55808a023d10_0 .array/port v0x55808a023d10, 0;
+v0x55808a023d10_1 .array/port v0x55808a023d10, 1;
+v0x55808a023d10_2 .array/port v0x55808a023d10, 2;
+v0x55808a023d10_3 .array/port v0x55808a023d10, 3;
+E_0x558089ecac60/1 .event anyedge, v0x55808a023d10_0, v0x55808a023d10_1, v0x55808a023d10_2, v0x55808a023d10_3;
+v0x55808a023d10_4 .array/port v0x55808a023d10, 4;
+v0x55808a023d10_5 .array/port v0x55808a023d10, 5;
+E_0x558089ecac60/2 .event anyedge, v0x55808a023d10_4, v0x55808a023d10_5;
+E_0x558089ecac60 .event/or E_0x558089ecac60/0, E_0x558089ecac60/1, E_0x558089ecac60/2;
+L_0x55808a025d50 .cmp/ne 2, v0x55808a024530_0, L_0x7f3d9df86018;
+L_0x55808a025e40 .cmp/eq 2, v0x55808a024530_0, L_0x7f3d9df86060;
+L_0x55808a025fd0 .cmp/eq 2, v0x55808a024530_0, L_0x7f3d9df860a8;
+    .scope S_0x55808a020b50;
+T_8 ;
+    %wait E_0x558089ecc9c0;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a022170_0, 0, 32;
+T_8.0 ; Top of for-loop
+    %load/vec4 v0x55808a022170_0;
+    %cmpi/s 2, 0, 32;
+	  %jmp/0xz T_8.1, 5;
+    %load/vec4 v0x55808a022810_0;
+    %load/vec4 v0x55808a022170_0;
+    %muli 4, 0, 32;
+    %part/s 4;
+    %store/vec4 v0x55808a0228f0_0, 0, 4;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a021670_0, 0, 32;
+T_8.3 ; Top of for-loop
+    %load/vec4 v0x55808a021670_0;
+    %cmpi/s 3, 0, 32;
+	  %jmp/0xz T_8.4, 5;
+    %load/vec4 v0x55808a021b50_0;
+    %load/vec4 v0x55808a022170_0;
+    %muli 3, 0, 32;
+    %load/vec4 v0x55808a021670_0;
+    %add;
+    %muli 4, 0, 32;
+    %part/s 4;
+    %load/vec4 v0x55808a022170_0;
+    %pad/s 35;
+    %pad/s 37;
+    %muli 4, 0, 37;
+    %pad/s 38;
+    %load/vec4 v0x55808a021670_0;
+    %pad/s 38;
+    %add;
+    %ix/vec4/s 4;
+    %store/vec4a v0x55808a021070, 4, 0;
+    %load/vec4 v0x55808a0228f0_0;
+    %alloc S_0x55808a020480;
+    %load/vec4 v0x55808a022170_0;
+    %pad/s 35;
+    %pad/s 37;
+    %muli 4, 0, 37;
+    %pad/s 38;
+    %load/vec4 v0x55808a021670_0;
+    %pad/s 38;
+    %add;
+    %ix/vec4/s 4;
+    %load/vec4a v0x55808a021070, 4;
+    %load/vec4 v0x55808a021e30_0;
+    %load/vec4 v0x55808a021670_0;
+    %muli 4, 0, 32;
+    %part/s 4;
+    %store/vec4 v0x55808a020740_0, 0, 4;
+    %store/vec4 v0x55808a020660_0, 0, 4;
+    %callf/vec4 TD_mayo_pkg.gf16_mul, S_0x55808a020480;
+    %free S_0x55808a020480;
+    %xor;
+    %store/vec4 v0x55808a0228f0_0, 0, 4;
+T_8.5 ; for-loop step statement
+    %load/vec4 v0x55808a021670_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a021670_0, 0, 32;
+    %jmp T_8.3;
+T_8.4 ; for-loop exit label
+    %load/vec4 v0x55808a0228f0_0;
+    %load/vec4 v0x55808a022170_0;
+    %pad/s 35;
+    %pad/s 37;
+    %muli 4, 0, 37;
+    %pad/s 38;
+    %pushi/vec4 3, 0, 3;
+    %pad/s 38;
+    %add;
+    %ix/vec4/s 4;
+    %store/vec4a v0x55808a021070, 4, 0;
+    %pushi/vec4 0, 0, 32;
+    %ix/getv/s 4, v0x55808a022170_0;
+    %store/vec4a v0x55808a021c30, 4, 0;
+T_8.2 ; for-loop step statement
+    %load/vec4 v0x55808a022170_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a022170_0, 0, 32;
+    %jmp T_8.0;
+T_8.1 ; for-loop exit label
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a021d50_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a021670_0, 0, 32;
+T_8.6 ; Top of for-loop
+    %load/vec4 v0x55808a021670_0;
+    %cmpi/s 3, 0, 32;
+	  %jmp/0xz T_8.7, 5;
+    %load/vec4 v0x55808a021d50_0;
+    %store/vec4 v0x55808a0223f0_0, 0, 32;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55808a0219b0_0, 0, 1;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a022310_0, 0, 32;
+T_8.9 ; Top of for-loop
+    %load/vec4 v0x55808a022310_0;
+    %cmpi/s 2, 0, 32;
+	  %jmp/0xz T_8.10, 5;
+    %load/vec4 v0x55808a021d50_0;
+    %load/vec4 v0x55808a022310_0;
+    %cmp/s;
+    %flag_or 5, 4;
+    %flag_get/vec4 5;
+    %jmp/0 T_8.15, 5;
+    %load/vec4 v0x55808a0219b0_0;
+    %nor/r;
+    %and;
+T_8.15;
+    %flag_set/vec4 9;
+    %flag_get/vec4 9;
+    %jmp/0 T_8.14, 9;
+    %load/vec4 v0x55808a022310_0;
+    %pad/s 35;
+    %pad/s 37;
+    %muli 4, 0, 37;
+    %pad/s 38;
+    %load/vec4 v0x55808a021670_0;
+    %pad/s 38;
+    %add;
+    %ix/vec4/s 4;
+    %load/vec4a v0x55808a021070, 4;
+    %pad/u 32;
+    %pushi/vec4 0, 0, 32;
+    %cmp/ne;
+    %flag_get/vec4 4;
+    %and;
+T_8.14;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_8.12, 8;
+    %load/vec4 v0x55808a022310_0;
+    %store/vec4 v0x55808a0223f0_0, 0, 32;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x55808a0219b0_0, 0, 1;
+T_8.12 ;
+T_8.11 ; for-loop step statement
+    %load/vec4 v0x55808a022310_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a022310_0, 0, 32;
+    %jmp T_8.9;
+T_8.10 ; for-loop exit label
+    %load/vec4 v0x55808a0219b0_0;
+    %flag_set/vec4 9;
+    %flag_get/vec4 9;
+    %jmp/0 T_8.18, 9;
+    %load/vec4 v0x55808a021d50_0;
+    %cmpi/s 2, 0, 32;
+    %flag_get/vec4 5;
+    %and;
+T_8.18;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_8.16, 8;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a021360_0, 0, 32;
+T_8.19 ; Top of for-loop
+    %load/vec4 v0x55808a021360_0;
+    %cmpi/s 3, 0, 32;
+    %flag_or 5, 4;
+	  %jmp/0xz T_8.20, 5;
+    %load/vec4 v0x55808a021d50_0;
+    %pad/s 35;
+    %pad/s 37;
+    %muli 4, 0, 37;
+    %pad/s 38;
+    %load/vec4 v0x55808a021360_0;
+    %pad/s 38;
+    %add;
+    %ix/vec4/s 4;
+    %load/vec4a v0x55808a021070, 4;
+    %store/vec4 v0x55808a022730_0, 0, 4;
+    %load/vec4 v0x55808a0223f0_0;
+    %pad/s 35;
+    %pad/s 37;
+    %muli 4, 0, 37;
+    %pad/s 38;
+    %load/vec4 v0x55808a021360_0;
+    %pad/s 38;
+    %add;
+    %ix/vec4/s 4;
+    %load/vec4a v0x55808a021070, 4;
+    %load/vec4 v0x55808a021d50_0;
+    %pad/s 35;
+    %pad/s 37;
+    %muli 4, 0, 37;
+    %pad/s 38;
+    %load/vec4 v0x55808a021360_0;
+    %pad/s 38;
+    %add;
+    %ix/vec4/s 4;
+    %store/vec4a v0x55808a021070, 4, 0;
+    %load/vec4 v0x55808a022730_0;
+    %load/vec4 v0x55808a0223f0_0;
+    %pad/s 35;
+    %pad/s 37;
+    %muli 4, 0, 37;
+    %pad/s 38;
+    %load/vec4 v0x55808a021360_0;
+    %pad/s 38;
+    %add;
+    %ix/vec4/s 4;
+    %store/vec4a v0x55808a021070, 4, 0;
+T_8.21 ; for-loop step statement
+    %load/vec4 v0x55808a021360_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a021360_0, 0, 32;
+    %jmp T_8.19;
+T_8.20 ; for-loop exit label
+    %alloc S_0x55808a01fdf0;
+    %load/vec4 v0x55808a021d50_0;
+    %pad/s 35;
+    %pad/s 37;
+    %muli 4, 0, 37;
+    %pad/s 38;
+    %load/vec4 v0x55808a021670_0;
+    %pad/s 38;
+    %add;
+    %ix/vec4/s 4;
+    %load/vec4a v0x55808a021070, 4;
+    %store/vec4 v0x55808a01fff0_0, 0, 4;
+    %callf/vec4 TD_mayo_pkg.gf16_inv, S_0x55808a01fdf0;
+    %free S_0x55808a01fdf0;
+    %store/vec4 v0x55808a021a70_0, 0, 4;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a021360_0, 0, 32;
+T_8.22 ; Top of for-loop
+    %load/vec4 v0x55808a021360_0;
+    %cmpi/s 3, 0, 32;
+    %flag_or 5, 4;
+	  %jmp/0xz T_8.23, 5;
+    %alloc S_0x55808a020480;
+    %load/vec4 v0x55808a021d50_0;
+    %pad/s 35;
+    %pad/s 37;
+    %muli 4, 0, 37;
+    %pad/s 38;
+    %load/vec4 v0x55808a021360_0;
+    %pad/s 38;
+    %add;
+    %ix/vec4/s 4;
+    %load/vec4a v0x55808a021070, 4;
+    %load/vec4 v0x55808a021a70_0;
+    %store/vec4 v0x55808a020740_0, 0, 4;
+    %store/vec4 v0x55808a020660_0, 0, 4;
+    %callf/vec4 TD_mayo_pkg.gf16_mul, S_0x55808a020480;
+    %free S_0x55808a020480;
+    %load/vec4 v0x55808a021d50_0;
+    %pad/s 35;
+    %pad/s 37;
+    %muli 4, 0, 37;
+    %pad/s 38;
+    %load/vec4 v0x55808a021360_0;
+    %pad/s 38;
+    %add;
+    %ix/vec4/s 4;
+    %store/vec4a v0x55808a021070, 4, 0;
+T_8.24 ; for-loop step statement
+    %load/vec4 v0x55808a021360_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a021360_0, 0, 32;
+    %jmp T_8.22;
+T_8.23 ; for-loop exit label
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a022170_0, 0, 32;
+T_8.25 ; Top of for-loop
+    %load/vec4 v0x55808a022170_0;
+    %cmpi/s 2, 0, 32;
+	  %jmp/0xz T_8.26, 5;
+    %load/vec4 v0x55808a022170_0;
+    %pad/s 35;
+    %pad/s 37;
+    %muli 4, 0, 37;
+    %pad/s 38;
+    %load/vec4 v0x55808a021670_0;
+    %pad/s 38;
+    %add;
+    %ix/vec4/s 4;
+    %load/vec4a v0x55808a021070, 4;
+    %store/vec4 v0x55808a021810_0, 0, 4;
+    %load/vec4 v0x55808a022170_0;
+    %load/vec4 v0x55808a021d50_0;
+    %cmp/ne;
+    %jmp/0xz  T_8.28, 4;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a021360_0, 0, 32;
+T_8.30 ; Top of for-loop
+    %load/vec4 v0x55808a021360_0;
+    %cmpi/s 3, 0, 32;
+    %flag_or 5, 4;
+	  %jmp/0xz T_8.31, 5;
+    %load/vec4 v0x55808a022170_0;
+    %pad/s 35;
+    %pad/s 37;
+    %muli 4, 0, 37;
+    %pad/s 38;
+    %load/vec4 v0x55808a021360_0;
+    %pad/s 38;
+    %add;
+    %ix/vec4/s 4;
+    %load/vec4a v0x55808a021070, 4;
+    %alloc S_0x55808a020480;
+    %load/vec4 v0x55808a021810_0;
+    %load/vec4 v0x55808a021d50_0;
+    %pad/s 35;
+    %pad/s 37;
+    %muli 4, 0, 37;
+    %pad/s 38;
+    %load/vec4 v0x55808a021360_0;
+    %pad/s 38;
+    %add;
+    %ix/vec4/s 4;
+    %load/vec4a v0x55808a021070, 4;
+    %store/vec4 v0x55808a020740_0, 0, 4;
+    %store/vec4 v0x55808a020660_0, 0, 4;
+    %callf/vec4 TD_mayo_pkg.gf16_mul, S_0x55808a020480;
+    %free S_0x55808a020480;
+    %xor;
+    %load/vec4 v0x55808a022170_0;
+    %pad/s 35;
+    %pad/s 37;
+    %muli 4, 0, 37;
+    %pad/s 38;
+    %load/vec4 v0x55808a021360_0;
+    %pad/s 38;
+    %add;
+    %ix/vec4/s 4;
+    %store/vec4a v0x55808a021070, 4, 0;
+T_8.32 ; for-loop step statement
+    %load/vec4 v0x55808a021360_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a021360_0, 0, 32;
+    %jmp T_8.30;
+T_8.31 ; for-loop exit label
+T_8.28 ;
+T_8.27 ; for-loop step statement
+    %load/vec4 v0x55808a022170_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a022170_0, 0, 32;
+    %jmp T_8.25;
+T_8.26 ; for-loop exit label
+    %load/vec4 v0x55808a021670_0;
+    %ix/getv/s 4, v0x55808a021d50_0;
+    %store/vec4a v0x55808a021c30, 4, 0;
+    %load/vec4 v0x55808a021d50_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a021d50_0, 0, 32;
+T_8.16 ;
+T_8.8 ; for-loop step statement
+    %load/vec4 v0x55808a021670_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a021670_0, 0, 32;
+    %jmp T_8.6;
+T_8.7 ; for-loop exit label
+    %load/vec4 v0x55808a021d50_0;
+    %pushi/vec4 2, 0, 32;
+    %cmp/e;
+    %flag_get/vec4 4;
+    %store/vec4 v0x55808a021f10_0, 0, 1;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a021670_0, 0, 32;
+T_8.33 ; Top of for-loop
+    %load/vec4 v0x55808a021670_0;
+    %cmpi/s 3, 0, 32;
+	  %jmp/0xz T_8.34, 5;
+    %load/vec4 v0x55808a021e30_0;
+    %load/vec4 v0x55808a021670_0;
+    %muli 4, 0, 32;
+    %part/s 4;
+    %ix/getv/s 4, v0x55808a021670_0;
+    %store/vec4a v0x55808a021420, 4, 0;
+T_8.35 ; for-loop step statement
+    %load/vec4 v0x55808a021670_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a021670_0, 0, 32;
+    %jmp T_8.33;
+T_8.34 ; for-loop exit label
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a022170_0, 0, 32;
+T_8.36 ; Top of for-loop
+    %load/vec4 v0x55808a022170_0;
+    %cmpi/s 2, 0, 32;
+	  %jmp/0xz T_8.37, 5;
+    %ix/getv/s 5, v0x55808a022170_0;
+    %load/vec4a v0x55808a021c30, 5;
+    %ix/vec4/s 4;
+    %load/vec4a v0x55808a021420, 4;
+    %load/vec4 v0x55808a022170_0;
+    %pad/s 35;
+    %pad/s 37;
+    %muli 4, 0, 37;
+    %pad/s 38;
+    %pushi/vec4 3, 0, 3;
+    %pad/s 38;
+    %add;
+    %ix/vec4/s 4;
+    %load/vec4a v0x55808a021070, 4;
+    %xor;
+    %ix/getv/s 5, v0x55808a022170_0;
+    %load/vec4a v0x55808a021c30, 5;
+    %ix/vec4/s 4;
+    %store/vec4a v0x55808a021420, 4, 0;
+T_8.38 ; for-loop step statement
+    %load/vec4 v0x55808a022170_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a022170_0, 0, 32;
+    %jmp T_8.36;
+T_8.37 ; for-loop exit label
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x55808a0220b0_0, 0, 1;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a022170_0, 0, 32;
+T_8.39 ; Top of for-loop
+    %load/vec4 v0x55808a022170_0;
+    %cmpi/s 2, 0, 32;
+	  %jmp/0xz T_8.40, 5;
+    %pushi/vec4 0, 0, 4;
+    %store/vec4 v0x55808a021fd0_0, 0, 4;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a021670_0, 0, 32;
+T_8.42 ; Top of for-loop
+    %load/vec4 v0x55808a021670_0;
+    %cmpi/s 3, 0, 32;
+	  %jmp/0xz T_8.43, 5;
+    %load/vec4 v0x55808a021fd0_0;
+    %alloc S_0x55808a020480;
+    %load/vec4 v0x55808a021b50_0;
+    %load/vec4 v0x55808a022170_0;
+    %muli 3, 0, 32;
+    %load/vec4 v0x55808a021670_0;
+    %add;
+    %muli 4, 0, 32;
+    %part/s 4;
+    %ix/getv/s 4, v0x55808a021670_0;
+    %load/vec4a v0x55808a021420, 4;
+    %store/vec4 v0x55808a020740_0, 0, 4;
+    %store/vec4 v0x55808a020660_0, 0, 4;
+    %callf/vec4 TD_mayo_pkg.gf16_mul, S_0x55808a020480;
+    %free S_0x55808a020480;
+    %xor;
+    %store/vec4 v0x55808a021fd0_0, 0, 4;
+T_8.44 ; for-loop step statement
+    %load/vec4 v0x55808a021670_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a021670_0, 0, 32;
+    %jmp T_8.42;
+T_8.43 ; for-loop exit label
+    %load/vec4 v0x55808a021fd0_0;
+    %load/vec4 v0x55808a022810_0;
+    %load/vec4 v0x55808a022170_0;
+    %muli 4, 0, 32;
+    %part/s 4;
+    %cmp/ne;
+    %jmp/0xz  T_8.45, 4;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55808a0220b0_0, 0, 1;
+T_8.45 ;
+T_8.41 ; for-loop step statement
+    %load/vec4 v0x55808a022170_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a022170_0, 0, 32;
+    %jmp T_8.39;
+T_8.40 ; for-loop exit label
+    %jmp T_8;
+    .thread T_8, $push;
+    .scope S_0x55808a020b50;
+T_9 ;
+    %wait E_0x558089eccfc0;
+    %load/vec4 v0x55808a022250_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_9.0, 8;
+    %pushi/vec4 0, 0, 12;
+    %assign/vec4 v0x55808a0224d0_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x55808a0212a0_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x55808a021750_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x55808a0225b0_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x55808a0218f0_0, 0;
+    %jmp T_9.1;
+T_9.0 ;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x55808a021750_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x55808a0212a0_0, 0;
+    %load/vec4 v0x55808a022670_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_9.2, 8;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a021670_0, 0, 32;
+T_9.4 ; Top of for-loop
+    %load/vec4 v0x55808a021670_0;
+    %cmpi/s 3, 0, 32;
+	  %jmp/0xz T_9.5, 5;
+    %ix/getv/s 4, v0x55808a021670_0;
+    %load/vec4a v0x55808a021420, 4;
+    %ix/load 5, 0, 0;
+    %load/vec4 v0x55808a021670_0;
+    %muli 4, 0, 32;
+    %ix/vec4/s 4;
+    %assign/vec4/off/d v0x55808a0224d0_0, 4, 5;
+T_9.6 ; for-loop step statement
+    %load/vec4 v0x55808a021670_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a021670_0, 0, 32;
+    %jmp T_9.4;
+T_9.5 ; for-loop exit label
+    %load/vec4 v0x55808a021f10_0;
+    %flag_set/vec4 8;
+    %flag_get/vec4 8;
+    %jmp/0 T_9.7, 8;
+    %load/vec4 v0x55808a0220b0_0;
+    %and;
+T_9.7;
+    %assign/vec4 v0x55808a0225b0_0, 0;
+    %load/vec4 v0x55808a021f10_0;
+    %flag_set/vec4 8;
+    %flag_get/vec4 8;
+    %jmp/0 T_9.8, 8;
+    %load/vec4 v0x55808a0220b0_0;
+    %nor/r;
+    %and;
+T_9.8;
+    %assign/vec4 v0x55808a0218f0_0, 0;
+    %pushi/vec4 1, 0, 1;
+    %assign/vec4 v0x55808a021750_0, 0;
+T_9.2 ;
+T_9.1 ;
+    %jmp T_9;
+    .thread T_9;
+    .scope S_0x55808a022b30;
+T_10 ;
+    %wait E_0x558089ecac60;
+    %pushi/vec4 0, 0, 8;
+    %store/vec4 v0x55808a023e90_0, 0, 8;
+    %pushi/vec4 0, 0, 2;
+    %store/vec4 v0x55808a024080_0, 0, 2;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a023c30_0, 0, 32;
+T_10.0 ; Top of for-loop
+    %load/vec4 v0x55808a023c30_0;
+    %cmpi/s 2, 0, 32;
+	  %jmp/0xz T_10.1, 5;
+    %load/vec4 v0x55808a023670_0;
+    %pad/u 32;
+    %load/vec4 v0x55808a023c30_0;
+    %add;
+    %store/vec4 v0x55808a023810_0, 0, 32;
+    %load/vec4 v0x55808a023810_0;
+    %cmpi/s 6, 0, 32;
+    %jmp/0xz  T_10.3, 5;
+    %load/vec4 v0x55808a023810_0;
+    %pushi/vec4 2, 0, 32;
+    %mod/s;
+    %store/vec4 v0x55808a0242e0_0, 0, 32;
+    %load/vec4 v0x55808a023810_0;
+    %pushi/vec4 2, 0, 32;
+    %div/s;
+    %store/vec4 v0x55808a0235b0_0, 0, 32;
+    %load/vec4 v0x55808a0242e0_0;
+    %muli 3, 0, 32;
+    %load/vec4 v0x55808a0235b0_0;
+    %add;
+    %ix/vec4/s 4;
+    %load/vec4a v0x55808a023d10, 4;
+    %load/vec4 v0x55808a023c30_0;
+    %muli 4, 0, 32;
+    %ix/vec4/s 4;
+    %store/vec4 v0x55808a023e90_0, 4, 4;
+    %pushi/vec4 1, 0, 1;
+    %ix/getv/s 4, v0x55808a023c30_0;
+    %store/vec4 v0x55808a024080_0, 4, 1;
+T_10.3 ;
+T_10.2 ; for-loop step statement
+    %load/vec4 v0x55808a023c30_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a023c30_0, 0, 32;
+    %jmp T_10.0;
+T_10.1 ; for-loop exit label
+    %jmp T_10;
+    .thread T_10, $push;
+    .scope S_0x55808a022b30;
+T_11 ;
+    %wait E_0x558089eccfc0;
+    %load/vec4 v0x55808a0243c0_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_11.0, 8;
+    %pushi/vec4 0, 0, 2;
+    %assign/vec4 v0x55808a024530_0, 0;
+    %pushi/vec4 0, 0, 3;
+    %assign/vec4 v0x55808a023670_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x55808a023750_0, 0;
+    %jmp T_11.1;
+T_11.0 ;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x55808a023750_0, 0;
+    %load/vec4 v0x55808a024530_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 2;
+    %cmp/u;
+    %jmp/1 T_11.2, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 2;
+    %cmp/u;
+    %jmp/1 T_11.3, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 2;
+    %cmp/u;
+    %jmp/1 T_11.4, 6;
+    %pushi/vec4 0, 0, 2;
+    %assign/vec4 v0x55808a024530_0, 0;
+    %jmp T_11.6;
+T_11.2 ;
+    %load/vec4 v0x55808a024490_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_11.7, 8;
+    %pushi/vec4 0, 0, 3;
+    %assign/vec4 v0x55808a023670_0, 0;
+    %pushi/vec4 1, 0, 2;
+    %assign/vec4 v0x55808a024530_0, 0;
+T_11.7 ;
+    %jmp T_11.6;
+T_11.3 ;
+    %load/vec4 v0x55808a023b70_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_11.9, 8;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a023320_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a023c30_0, 0, 32;
+T_11.11 ; Top of for-loop
+    %load/vec4 v0x55808a023c30_0;
+    %cmpi/s 2, 0, 32;
+	  %jmp/0xz T_11.12, 5;
+    %load/vec4 v0x55808a0239d0_0;
+    %load/vec4 v0x55808a023c30_0;
+    %part/s 1;
+    %flag_set/vec4 9;
+    %flag_get/vec4 9;
+    %jmp/0 T_11.16, 9;
+    %load/vec4 v0x55808a023670_0;
+    %pad/u 32;
+    %load/vec4 v0x55808a023320_0;
+    %add;
+    %cmpi/u 6, 0, 32;
+    %flag_get/vec4 5;
+    %and;
+T_11.16;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_11.14, 8;
+    %load/vec4 v0x55808a0238f0_0;
+    %load/vec4 v0x55808a023c30_0;
+    %muli 4, 0, 32;
+    %part/s 4;
+    %load/vec4 v0x55808a023670_0;
+    %pad/u 32;
+    %load/vec4 v0x55808a023320_0;
+    %add;
+    %ix/vec4 3;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x55808a023d10, 0, 4;
+    %load/vec4 v0x55808a023320_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a023320_0, 0, 32;
+T_11.14 ;
+T_11.13 ; for-loop step statement
+    %load/vec4 v0x55808a023c30_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a023c30_0, 0, 32;
+    %jmp T_11.11;
+T_11.12 ; for-loop exit label
+    %load/vec4 v0x55808a023670_0;
+    %pad/u 32;
+    %load/vec4 v0x55808a023320_0;
+    %add;
+    %cmpi/u 6, 0, 32;
+    %flag_inv 5; GE is !LT
+    %jmp/0xz  T_11.17, 5;
+    %pushi/vec4 0, 0, 3;
+    %assign/vec4 v0x55808a023670_0, 0;
+    %pushi/vec4 2, 0, 2;
+    %assign/vec4 v0x55808a024530_0, 0;
+    %jmp T_11.18;
+T_11.17 ;
+    %load/vec4 v0x55808a023670_0;
+    %pad/u 32;
+    %load/vec4 v0x55808a023320_0;
+    %add;
+    %pad/u 3;
+    %assign/vec4 v0x55808a023670_0, 0;
+T_11.18 ;
+T_11.9 ;
+    %jmp T_11.6;
+T_11.4 ;
+    %load/vec4 v0x55808a024160_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_11.19, 8;
+    %load/vec4 v0x55808a023670_0;
+    %pad/u 32;
+    %addi 2, 0, 32;
+    %cmpi/u 6, 0, 32;
+    %flag_inv 5; GE is !LT
+    %jmp/0xz  T_11.21, 5;
+    %pushi/vec4 0, 0, 2;
+    %assign/vec4 v0x55808a024530_0, 0;
+    %pushi/vec4 0, 0, 3;
+    %assign/vec4 v0x55808a023670_0, 0;
+    %pushi/vec4 1, 0, 1;
+    %assign/vec4 v0x55808a023750_0, 0;
+    %jmp T_11.22;
+T_11.21 ;
+    %load/vec4 v0x55808a023670_0;
+    %pad/u 32;
+    %addi 2, 0, 32;
+    %pad/u 3;
+    %assign/vec4 v0x55808a023670_0, 0;
+T_11.22 ;
+T_11.19 ;
+    %jmp T_11.6;
+T_11.6 ;
+    %pop/vec4 1;
+T_11.1 ;
+    %jmp T_11;
+    .thread T_11;
+    .scope S_0x558089e9c430;
+T_12 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55808a0247b0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55808a024cb0_0, 0, 1;
+    %end;
+    .thread T_12, $init;
+    .scope S_0x558089e9c430;
+T_13 ;
+    %delay 5000, 0;
+    %load/vec4 v0x55808a0247b0_0;
+    %inv;
+    %store/vec4 v0x55808a0247b0_0, 0, 1;
+    %jmp T_13;
+    .thread T_13;
+    .scope S_0x558089e9c430;
+T_14 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55808a025180_0, 0, 1;
+    %pushi/vec4 0, 0, 24;
+    %store/vec4 v0x55808a0249f0_0, 0, 24;
+    %pushi/vec4 0, 0, 8;
+    %store/vec4 v0x55808a025c50_0, 0, 8;
+    %pushi/vec4 0, 0, 12;
+    %store/vec4 v0x55808a024bf0_0, 0, 12;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55808a025b80_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55808a025770_0, 0, 1;
+    %pushi/vec4 0, 0, 8;
+    %store/vec4 v0x55808a0253f0_0, 0, 8;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x55808a0254c0_0, 0, 2;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x55808a0259e0_0, 0, 1;
+    %pushi/vec4 2, 0, 32;
+T_14.0 %dup/vec4;
+    %cmpi/s 0, 0, 32;
+    %jmp/1xz T_14.1, 5;
+    %jmp/1 T_14.1, 4;
+    %subi 1, 0, 32;
+    %wait E_0x558089ecc6a0;
+    %jmp T_14.0;
+T_14.1 ;
+    %pop/vec4 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x55808a024cb0_0, 0, 1;
+    %alloc S_0x55808a01f220;
+    %pushi/vec4 1, 0, 32;
+    %store/vec4 v0x55808a01f460_0, 0, 32;
+    %callf/vec4 TD_mayo_params_pkg.mayo_n, S_0x55808a01f220;
+    %free S_0x55808a01f220;
+    %cmpi/ne 86, 0, 32;
+    %jmp/1 T_14.5, 4;
+    %flag_mov 8, 4;
+    %alloc S_0x55808a01efc0;
+    %pushi/vec4 4, 0, 32;
+    %store/vec4 v0x55808a00b3f0_0, 0, 32;
+    %callf/vec4 TD_mayo_params_pkg.mayo_m, S_0x55808a01efc0;
+    %free S_0x55808a01efc0;
+    %cmpi/ne 142, 0, 32;
+    %flag_or 4, 8;
+T_14.5;
+    %jmp/1 T_14.4, 4;
+    %flag_mov 8, 4;
+    %alloc S_0x558089f1ddf0;
+    %pushi/vec4 3, 0, 32;
+    %store/vec4 v0x55808a00f3f0_0, 0, 32;
+    %callf/vec4 TD_mayo_params_pkg.mayo_f_tail, S_0x558089f1ddf0;
+    %free S_0x558089f1ddf0;
+    %cmpi/ne 28936, 0, 16;
+    %flag_or 4, 8;
+T_14.4;
+    %jmp/0xz  T_14.2, 4;
+    %vpi_call/w 5 32 "$fatal", 32'sb00000000000000000000000000000001, "official parameter profile mismatch" {0 0 0};
+T_14.2 ;
+    %pushi/vec4 1, 0, 4;
+    %ix/load 4, 0, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4 v0x55808a0249f0_0, 4, 4;
+    %pushi/vec4 2, 0, 4;
+    %ix/load 4, 4, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4 v0x55808a0249f0_0, 4, 4;
+    %pushi/vec4 0, 0, 4;
+    %ix/load 4, 8, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4 v0x55808a0249f0_0, 4, 4;
+    %pushi/vec4 0, 0, 4;
+    %ix/load 4, 12, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4 v0x55808a0249f0_0, 4, 4;
+    %pushi/vec4 1, 0, 4;
+    %ix/load 4, 16, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4 v0x55808a0249f0_0, 4, 4;
+    %pushi/vec4 1, 0, 4;
+    %ix/load 4, 20, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4 v0x55808a0249f0_0, 4, 4;
+    %pushi/vec4 11, 0, 4;
+    %ix/load 4, 0, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4 v0x55808a025c50_0, 4, 4;
+    %pushi/vec4 1, 0, 4;
+    %ix/load 4, 4, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4 v0x55808a025c50_0, 4, 4;
+    %pushi/vec4 7, 0, 4;
+    %ix/load 4, 0, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4 v0x55808a024bf0_0, 4, 4;
+    %pushi/vec4 6, 0, 4;
+    %ix/load 4, 4, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4 v0x55808a024bf0_0, 4, 4;
+    %pushi/vec4 5, 0, 4;
+    %ix/load 4, 8, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4 v0x55808a024bf0_0, 4, 4;
+    %wait E_0x558089ecc6a0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x55808a025180_0, 0, 1;
+    %wait E_0x558089ecc6a0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55808a025180_0, 0, 1;
+    %load/vec4 v0x55808a024f10_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/1 T_14.9, 8;
+    %load/vec4 v0x55808a0250b0_0;
+    %nor/r;
+    %flag_set/vec4 9;
+    %flag_or 8, 9;
+T_14.9;
+    %jmp/1 T_14.8, 8;
+    %load/vec4 v0x55808a024fe0_0;
+    %flag_set/vec4 9;
+    %flag_or 8, 9;
+T_14.8;
+    %jmp/0xz  T_14.6, 8;
+    %vpi_call/w 5 39 "$fatal", 32'sb00000000000000000000000000000001, "solver rejected full-rank system" {0 0 0};
+T_14.6 ;
+    %alloc S_0x55808a020480;
+    %pushi/vec4 1, 0, 4;
+    %load/vec4 v0x55808a024da0_0;
+    %parti/s 4, 0, 2;
+    %store/vec4 v0x55808a020740_0, 0, 4;
+    %store/vec4 v0x55808a020660_0, 0, 4;
+    %callf/vec4 TD_mayo_pkg.gf16_mul, S_0x55808a020480;
+    %free S_0x55808a020480;
+    %alloc S_0x55808a020480;
+    %pushi/vec4 2, 0, 4;
+    %load/vec4 v0x55808a024da0_0;
+    %parti/s 4, 4, 4;
+    %store/vec4 v0x55808a020740_0, 0, 4;
+    %store/vec4 v0x55808a020660_0, 0, 4;
+    %callf/vec4 TD_mayo_pkg.gf16_mul, S_0x55808a020480;
+    %free S_0x55808a020480;
+    %xor;
+    %cmpi/ne 11, 0, 4;
+    %jmp/1 T_14.12, 6;
+    %flag_mov 8, 6;
+    %load/vec4 v0x55808a024da0_0;
+    %parti/s 4, 4, 4;
+    %load/vec4 v0x55808a024da0_0;
+    %parti/s 4, 8, 5;
+    %xor;
+    %cmpi/ne 1, 0, 4;
+    %flag_or 6, 8;
+T_14.12;
+    %jmp/0xz  T_14.10, 6;
+    %vpi_call/w 5 41 "$fatal", 32'sb00000000000000000000000000000001, "solver residual mismatch" {0 0 0};
+T_14.10 ;
+    %wait E_0x558089ecc6a0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x55808a025b80_0, 0, 1;
+    %wait E_0x558089ecc6a0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55808a025b80_0, 0, 1;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a024930_0, 0, 32;
+T_14.13 ; Top of for-loop
+    %load/vec4 v0x55808a024930_0;
+    %cmpi/s 3, 0, 32;
+	  %jmp/0xz T_14.14, 5;
+    %load/vec4 v0x55808a024930_0;
+    %muli 2, 0, 32;
+    %addi 1, 0, 32;
+    %pad/s 4;
+    %ix/load 4, 0, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4 v0x55808a0253f0_0, 4, 4;
+    %load/vec4 v0x55808a024930_0;
+    %muli 2, 0, 32;
+    %addi 2, 0, 32;
+    %pad/s 4;
+    %ix/load 4, 4, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4 v0x55808a0253f0_0, 4, 4;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x55808a025770_0, 0, 1;
+    %wait E_0x558089ecc6a0;
+T_14.15 ; for-loop step statement
+    %load/vec4 v0x55808a024930_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a024930_0, 0, 32;
+    %jmp T_14.13;
+T_14.14 ; for-loop exit label
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55808a025770_0, 0, 1;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a024ae0_0, 0, 32;
+T_14.16 ;
+    %load/vec4 v0x55808a024ae0_0;
+    %cmpi/s 6, 0, 32;
+    %jmp/0xz T_14.17, 5;
+    %wait E_0x558089ecb4d0;
+    %load/vec4 v0x55808a025ab0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_14.18, 8;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55808a024930_0, 0, 32;
+T_14.20 ; Top of for-loop
+    %load/vec4 v0x55808a024930_0;
+    %cmpi/s 2, 0, 32;
+	  %jmp/0xz T_14.21, 5;
+    %load/vec4 v0x55808a025910_0;
+    %load/vec4 v0x55808a024930_0;
+    %part/s 1;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_14.23, 8;
+    %load/vec4 v0x55808a025840_0;
+    %load/vec4 v0x55808a024930_0;
+    %muli 4, 0, 32;
+    %part/s 4;
+    %ix/getv/s 4, v0x55808a024ae0_0;
+    %store/vec4a v0x55808a024870, 4, 0;
+    %load/vec4 v0x55808a024ae0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a024ae0_0, 0, 32;
+T_14.23 ;
+T_14.22 ; for-loop step statement
+    %load/vec4 v0x55808a024930_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55808a024930_0, 0, 32;
+    %jmp T_14.20;
+T_14.21 ; for-loop exit label
+T_14.18 ;
+    %jmp T_14.16;
+T_14.17 ;
+    %ix/load 4, 0, 0;
+    %flag_set/imm 4, 0;
+    %load/vec4a v0x55808a024870, 4;
+    %pad/u 32;
+    %cmpi/ne 1, 0, 32;
+    %jmp/1 T_14.31, 4;
+    %flag_mov 8, 4;
+    %ix/load 4, 1, 0;
+    %flag_set/imm 4, 0;
+    %load/vec4a v0x55808a024870, 4;
+    %pad/u 32;
+    %cmpi/ne 4, 0, 32;
+    %flag_or 4, 8;
+T_14.31;
+    %jmp/1 T_14.30, 4;
+    %flag_mov 8, 4;
+    %ix/load 4, 2, 0;
+    %flag_set/imm 4, 0;
+    %load/vec4a v0x55808a024870, 4;
+    %pad/u 32;
+    %cmpi/ne 2, 0, 32;
+    %flag_or 4, 8;
+T_14.30;
+    %jmp/1 T_14.29, 4;
+    %flag_mov 8, 4;
+    %ix/load 4, 3, 0;
+    %flag_set/imm 4, 0;
+    %load/vec4a v0x55808a024870, 4;
+    %pad/u 32;
+    %cmpi/ne 5, 0, 32;
+    %flag_or 4, 8;
+T_14.29;
+    %jmp/1 T_14.28, 4;
+    %flag_mov 8, 4;
+    %ix/load 4, 4, 0;
+    %flag_set/imm 4, 0;
+    %load/vec4a v0x55808a024870, 4;
+    %pad/u 32;
+    %cmpi/ne 3, 0, 32;
+    %flag_or 4, 8;
+T_14.28;
+    %jmp/1 T_14.27, 4;
+    %flag_mov 8, 4;
+    %ix/load 4, 5, 0;
+    %flag_set/imm 4, 0;
+    %load/vec4a v0x55808a024870, 4;
+    %pad/u 32;
+    %cmpi/ne 6, 0, 32;
+    %flag_or 4, 8;
+T_14.27;
+    %jmp/0xz  T_14.25, 4;
+    %vpi_call/w 5 55 "$fatal", 32'sb00000000000000000000000000000001, "transpose output mismatch" {0 0 0};
+T_14.25 ;
+    %vpi_call/w 5 56 "$display", "PASS tb_datapath_engines" {0 0 0};
+    %vpi_call/w 5 56 "$finish" {0 0 0};
+    %end;
+    .thread T_14;
+# The file index is used to find the file name in the following table.
+:file_names 8;
+    "N/A";
+    "<interactive>";
+    "-";
+    "rtl/mayo_params_pkg.sv";
+    "rtl/mayo_pkg.sv";
+    "tb/tb_datapath_engines.sv";
+    "rtl/gf16_sample_solution.sv";
+    "rtl/gf16_matrix_transpose_pipelined.sv";

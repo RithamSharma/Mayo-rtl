@@ -1,0 +1,168 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.68 (git sha1 38e001a6f-dirty, Release, GNU /usr/bin/c++ 15.2.1)
+
+-- Running command `read_verilog -sv rtl/mayo_vector_ram.sv rtl/mayo_matrix_ram.sv rtl/gf16_gauss_solver.sv rtl/keccak_f1600.sv rtl/shake256_stream.sv rtl/aes128_encrypt.sv rtl/aes128_ctr_stream.sv rtl/mayo_sign_core.sv; hierarchy -check -top mayo_sign_core; check' --
+
+1. Executing Verilog-2005 frontend: rtl/mayo_vector_ram.sv
+Parsing SystemVerilog input from `rtl/mayo_vector_ram.sv' to AST representation.
+Generating RTLIL representation for module `\mayo_vector_ram'.
+Generating RTLIL representation for module `\mayo_vector_ram_2r'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/mayo_matrix_ram.sv
+Parsing SystemVerilog input from `rtl/mayo_matrix_ram.sv' to AST representation.
+Generating RTLIL representation for module `\mayo_matrix_ram'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/gf16_gauss_solver.sv
+Parsing SystemVerilog input from `rtl/gf16_gauss_solver.sv' to AST representation.
+Generating RTLIL representation for module `\gf16_gauss_solver'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/keccak_f1600.sv
+Parsing SystemVerilog input from `rtl/keccak_f1600.sv' to AST representation.
+Generating RTLIL representation for module `\keccak_f1600'.
+Warning: Replacing memory \keccak_round$func$rtl/keccak_f1600.sv:129$1135.b with list of registers. See rtl/keccak_f1600.sv:102, rtl/keccak_f1600.sv:98
+Warning: Replacing memory \keccak_round$func$rtl/keccak_f1600.sv:129$1135.d with list of registers. See rtl/keccak_f1600.sv:95, rtl/keccak_f1600.sv:92
+Warning: Replacing memory \keccak_round$func$rtl/keccak_f1600.sv:129$1135.c with list of registers. See rtl/keccak_f1600.sv:92, rtl/keccak_f1600.sv:90
+Warning: Replacing memory \keccak_round$func$rtl/keccak_f1600.sv:129$1135.a with list of registers. See rtl/keccak_f1600.sv:90, rtl/keccak_f1600.sv:88
+Warning: Replacing memory \keccak_round$func$rtl/keccak_f1600.sv:127$1078.b with list of registers. See rtl/keccak_f1600.sv:102, rtl/keccak_f1600.sv:98
+Warning: Replacing memory \keccak_round$func$rtl/keccak_f1600.sv:127$1078.d with list of registers. See rtl/keccak_f1600.sv:95, rtl/keccak_f1600.sv:92
+Warning: Replacing memory \keccak_round$func$rtl/keccak_f1600.sv:127$1078.c with list of registers. See rtl/keccak_f1600.sv:92, rtl/keccak_f1600.sv:90
+Warning: Replacing memory \keccak_round$func$rtl/keccak_f1600.sv:127$1078.a with list of registers. See rtl/keccak_f1600.sv:90, rtl/keccak_f1600.sv:88
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/shake256_stream.sv
+Parsing SystemVerilog input from `rtl/shake256_stream.sv' to AST representation.
+Generating RTLIL representation for module `\shake256_stream'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/aes128_encrypt.sv
+Parsing SystemVerilog input from `rtl/aes128_encrypt.sv' to AST representation.
+Generating RTLIL representation for module `\aes128_encrypt'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/aes128_ctr_stream.sv
+Parsing SystemVerilog input from `rtl/aes128_ctr_stream.sv' to AST representation.
+Generating RTLIL representation for module `\aes128_ctr_stream'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/mayo_sign_core.sv
+Parsing SystemVerilog input from `rtl/mayo_sign_core.sv' to AST representation.
+Generating RTLIL representation for module `\mayo_sign_core'.
+Successfully finished Verilog frontend.
+
+9. Executing HIERARCHY pass (managing design hierarchy).
+
+9.1. Analyzing design hierarchy..
+Top module:  \mayo_sign_core
+Used module:     \gf16_gauss_solver
+Used module:         \mayo_matrix_ram
+Used module:     \aes128_ctr_stream
+Used module:         \aes128_encrypt
+Used module:     \shake256_stream
+Used module:         \keccak_f1600
+Used module:     \mayo_vector_ram
+Used module:     \mayo_vector_ram_2r
+Parameter \DEPTH = 4672
+Parameter \ADDR_W = 13
+
+9.2. Executing AST frontend in derive mode using pre-parsed AST for module `\mayo_matrix_ram'.
+Parameter \DEPTH = 4672
+Parameter \ADDR_W = 13
+Generating RTLIL representation for module `$paramod$b3c0db0592cbb562d067a4b9dc8387ebae9ba21e\mayo_matrix_ram'.
+Parameter \DEPTH = 72
+Parameter \ADDR_W = 7
+
+9.3. Executing AST frontend in derive mode using pre-parsed AST for module `\mayo_vector_ram'.
+Parameter \DEPTH = 72
+Parameter \ADDR_W = 7
+Generating RTLIL representation for module `$paramod$5e31774bf476cb3429d513a2d8a6ee57c7694f97\mayo_vector_ram'.
+Parameter \DEPTH = 81
+Parameter \ADDR_W = 7
+
+9.4. Executing AST frontend in derive mode using pre-parsed AST for module `\mayo_vector_ram_2r'.
+Parameter \DEPTH = 81
+Parameter \ADDR_W = 7
+Generating RTLIL representation for module `$paramod$13e6c64a2b5edb413e200ff1f7346e565bc52b57\mayo_vector_ram_2r'.
+Parameter \DEPTH = 522
+Parameter \ADDR_W = 10
+
+9.5. Executing AST frontend in derive mode using pre-parsed AST for module `\mayo_vector_ram'.
+Parameter \DEPTH = 522
+Parameter \ADDR_W = 10
+Generating RTLIL representation for module `$paramod$e64530db9d73b90a9c4857ee22493f2d377fca0e\mayo_vector_ram'.
+Parameter \DEPTH = 72
+Parameter \ADDR_W = 7
+Found cached RTLIL representation for module `$paramod$5e31774bf476cb3429d513a2d8a6ee57c7694f97\mayo_vector_ram'.
+Parameter \DEPTH = 464
+Parameter \ADDR_W = 9
+
+9.6. Executing AST frontend in derive mode using pre-parsed AST for module `\mayo_vector_ram'.
+Parameter \DEPTH = 464
+Parameter \ADDR_W = 9
+Generating RTLIL representation for module `$paramod$0cb36de9321d353d2efb33b348d36fc2884d7c9e\mayo_vector_ram'.
+Parameter \DEPTH = 2175
+Parameter \ADDR_W = 12
+
+9.7. Executing AST frontend in derive mode using pre-parsed AST for module `\mayo_vector_ram'.
+Parameter \DEPTH = 2175
+Parameter \ADDR_W = 12
+Generating RTLIL representation for module `$paramod$34111224b77f14b72c9a02ed4bd9c613ebff33de\mayo_vector_ram'.
+
+9.8. Analyzing design hierarchy..
+Top module:  \mayo_sign_core
+Used module:     \gf16_gauss_solver
+Used module:         $paramod$b3c0db0592cbb562d067a4b9dc8387ebae9ba21e\mayo_matrix_ram
+Used module:     \aes128_ctr_stream
+Used module:         \aes128_encrypt
+Used module:     \shake256_stream
+Used module:         \keccak_f1600
+Used module:     $paramod$5e31774bf476cb3429d513a2d8a6ee57c7694f97\mayo_vector_ram
+Used module:     $paramod$13e6c64a2b5edb413e200ff1f7346e565bc52b57\mayo_vector_ram_2r
+Used module:     $paramod$e64530db9d73b90a9c4857ee22493f2d377fca0e\mayo_vector_ram
+Used module:     $paramod$0cb36de9321d353d2efb33b348d36fc2884d7c9e\mayo_vector_ram
+Used module:     $paramod$34111224b77f14b72c9a02ed4bd9c613ebff33de\mayo_vector_ram
+
+9.9. Analyzing design hierarchy..
+Top module:  \mayo_sign_core
+Used module:     \gf16_gauss_solver
+Used module:         $paramod$b3c0db0592cbb562d067a4b9dc8387ebae9ba21e\mayo_matrix_ram
+Used module:     \aes128_ctr_stream
+Used module:         \aes128_encrypt
+Used module:     \shake256_stream
+Used module:         \keccak_f1600
+Used module:     $paramod$5e31774bf476cb3429d513a2d8a6ee57c7694f97\mayo_vector_ram
+Used module:     $paramod$13e6c64a2b5edb413e200ff1f7346e565bc52b57\mayo_vector_ram_2r
+Used module:     $paramod$e64530db9d73b90a9c4857ee22493f2d377fca0e\mayo_vector_ram
+Used module:     $paramod$0cb36de9321d353d2efb33b348d36fc2884d7c9e\mayo_vector_ram
+Used module:     $paramod$34111224b77f14b72c9a02ed4bd9c613ebff33de\mayo_vector_ram
+Removing unused module `\mayo_matrix_ram'.
+Removing unused module `\mayo_vector_ram_2r'.
+Removing unused module `\mayo_vector_ram'.
+Removed 3 unused modules.
+
+10. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$13e6c64a2b5edb413e200ff1f7346e565bc52b57\mayo_vector_ram_2r...
+Checking module $paramod$5e31774bf476cb3429d513a2d8a6ee57c7694f97\mayo_vector_ram...
+Checking module $paramod$b3c0db0592cbb562d067a4b9dc8387ebae9ba21e\mayo_matrix_ram...
+Checking module mayo_sign_core...
+Checking module aes128_ctr_stream...
+Checking module aes128_encrypt...
+Checking module shake256_stream...
+Checking module keccak_f1600...
+Checking module gf16_gauss_solver...
+Checking module $paramod$34111224b77f14b72c9a02ed4bd9c613ebff33de\mayo_vector_ram...
+Checking module $paramod$0cb36de9321d353d2efb33b348d36fc2884d7c9e\mayo_vector_ram...
+Checking module $paramod$e64530db9d73b90a9c4857ee22493f2d377fca0e\mayo_vector_ram...
+Found and reported 0 problems.
+
+Warnings: 8 unique messages, 8 total
+End of script. Logfile hash: e00ea052af, time: 66.95s, user: 65.58s, system: 0.67s, MEM: 1678.66 MB peak
+Yosys 0.68 (git sha1 38e001a6f-dirty, Release, GNU /usr/bin/c++ 15.2.1)
+Time spent: 90% 9x read_verilog (60 sec), 9% 1x check (6 sec), ...

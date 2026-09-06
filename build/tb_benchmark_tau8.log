@@ -1,0 +1,2 @@
+METRIC,Transpose 64x72 TAU=8,1153,cycles,Measured load transpose and store
+/home/rithams/mayo_verilog_reference/tb/tb_benchmark.sv:95: $finish called at 11570000 (1ps)

@@ -1,0 +1,264 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.68 (git sha1 38e001a6f-dirty, Release, GNU /usr/bin/c++ 15.2.1)
+
+-- Running command `read_verilog -sv rtl/gf16_mul.sv rtl/gf16_vec_mac.sv; hierarchy -check -top gf16_vec_mac; proc; opt; memory_collect; check; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/gf16_mul.sv
+Parsing SystemVerilog input from `rtl/gf16_mul.sv' to AST representation.
+Generating RTLIL representation for module `\gf16_mul'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/gf16_vec_mac.sv
+Parsing SystemVerilog input from `rtl/gf16_vec_mac.sv' to AST representation.
+Generating RTLIL representation for module `\gf16_vec_mac'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \gf16_vec_mac
+Used module:     \gf16_mul
+
+3.2. Analyzing design hierarchy..
+Top module:  \gf16_vec_mac
+Used module:     \gf16_mul
+Removed 0 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/gf16_vec_mac.sv:34$40 in module gf16_vec_mac.
+Marked 8 switch rules as full_case in process $proc$rtl/gf16_mul.sv:36$4 in module gf16_mul.
+Removed a total of 0 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 9 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~11 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\gf16_vec_mac.$proc$rtl/gf16_vec_mac.sv:34$40'.
+     1/2: $0\result[255:0]
+     2/2: $0\out_valid[0:0]
+Creating decoders for process `\gf16_mul.$proc$rtl/gf16_mul.sv:36$4'.
+     1/8: $4\multiply$func$rtl/gf16_mul.sv:36$3.multiplicand[3:0]$35
+     2/8: $4\multiply$func$rtl/gf16_mul.sv:36$3.result[3:0]$32
+     3/8: $3\multiply$func$rtl/gf16_mul.sv:36$3.multiplicand[3:0]$29
+     4/8: $3\multiply$func$rtl/gf16_mul.sv:36$3.result[3:0]$26
+     5/8: $2\multiply$func$rtl/gf16_mul.sv:36$3.multiplicand[3:0]$23
+     6/8: $2\multiply$func$rtl/gf16_mul.sv:36$3.result[3:0]$20
+     7/8: $1\multiply$func$rtl/gf16_mul.sv:36$3.multiplicand[3:0]$17
+     8/8: $1\multiply$func$rtl/gf16_mul.sv:36$3.result[3:0]$14
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\gf16_mul.\multiply$func$rtl/gf16_mul.sv:36$2.$result' from process `\gf16_mul.$proc$rtl/gf16_mul.sv:36$4'.
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\gf16_vec_mac.\out_valid' using process `\gf16_vec_mac.$proc$rtl/gf16_vec_mac.sv:34$40'.
+  created $dff cell `$procdff$142' with positive edge clock.
+Creating register for signal `\gf16_vec_mac.\result' using process `\gf16_vec_mac.$proc$rtl/gf16_vec_mac.sv:34$40'.
+  created $dff cell `$procdff$143' with positive edge clock.
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\gf16_vec_mac.$proc$rtl/gf16_vec_mac.sv:34$40'.
+Removing empty process `gf16_vec_mac.$proc$rtl/gf16_vec_mac.sv:34$40'.
+Found and cleaned up 8 empty switches in `\gf16_mul.$proc$rtl/gf16_mul.sv:36$4'.
+Removing empty process `gf16_mul.$proc$rtl/gf16_mul.sv:36$4'.
+Cleaned up 11 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gf16_vec_mac.
+<suppressed ~2 debug messages>
+Optimizing module gf16_mul.
+<suppressed ~13 debug messages>
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gf16_vec_mac.
+Optimizing module gf16_mul.
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gf16_vec_mac'.
+Computing hashes of 138 cells of `\gf16_vec_mac'.
+Finding duplicate cells in `\gf16_vec_mac'.
+Finding identical cells in module `\gf16_mul'.
+Computing hashes of 15 cells of `\gf16_mul'.
+Finding duplicate cells in `\gf16_mul'.
+Removed a total of 0 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gf16_vec_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \gf16_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$119.
+    dead port 2/2 on $mux $procmux$119.
+Removed 2 multiplexer ports.
+<suppressed ~21 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gf16_vec_mac.
+  Optimizing cells in module \gf16_mul.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gf16_vec_mac'.
+Computing hashes of 138 cells of `\gf16_vec_mac'.
+Finding duplicate cells in `\gf16_vec_mac'.
+Finding identical cells in module `\gf16_mul'.
+Computing hashes of 14 cells of `\gf16_mul'.
+Finding duplicate cells in `\gf16_mul'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$142 ($dff) from module gf16_vec_mac (D = $procmux$113_Y, Q = \out_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$152 ($sdff) from module gf16_vec_mac (D = \in_valid, Q = \out_valid).
+Adding SRST signal on $procdff$143 ($dff) from module gf16_vec_mac (D = $procmux$108_Y, Q = \result, rval = 256'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$154 ($sdff) from module gf16_vec_mac (D = { $xor$rtl/gf16_vec_mac.sv:29$105_Y $xor$rtl/gf16_vec_mac.sv:29$104_Y $xor$rtl/gf16_vec_mac.sv:29$103_Y $xor$rtl/gf16_vec_mac.sv:29$102_Y $xor$rtl/gf16_vec_mac.sv:29$101_Y $xor$rtl/gf16_vec_mac.sv:29$100_Y $xor$rtl/gf16_vec_mac.sv:29$99_Y $xor$rtl/gf16_vec_mac.sv:29$98_Y $xor$rtl/gf16_vec_mac.sv:29$97_Y $xor$rtl/gf16_vec_mac.sv:29$96_Y $xor$rtl/gf16_vec_mac.sv:29$95_Y $xor$rtl/gf16_vec_mac.sv:29$94_Y $xor$rtl/gf16_vec_mac.sv:29$93_Y $xor$rtl/gf16_vec_mac.sv:29$92_Y $xor$rtl/gf16_vec_mac.sv:29$91_Y $xor$rtl/gf16_vec_mac.sv:29$90_Y $xor$rtl/gf16_vec_mac.sv:29$89_Y $xor$rtl/gf16_vec_mac.sv:29$88_Y $xor$rtl/gf16_vec_mac.sv:29$87_Y $xor$rtl/gf16_vec_mac.sv:29$86_Y $xor$rtl/gf16_vec_mac.sv:29$85_Y $xor$rtl/gf16_vec_mac.sv:29$84_Y $xor$rtl/gf16_vec_mac.sv:29$83_Y $xor$rtl/gf16_vec_mac.sv:29$82_Y $xor$rtl/gf16_vec_mac.sv:29$81_Y $xor$rtl/gf16_vec_mac.sv:29$80_Y $xor$rtl/gf16_vec_mac.sv:29$79_Y $xor$rtl/gf16_vec_mac.sv:29$78_Y $xor$rtl/gf16_vec_mac.sv:29$77_Y $xor$rtl/gf16_vec_mac.sv:29$76_Y $xor$rtl/gf16_vec_mac.sv:29$75_Y $xor$rtl/gf16_vec_mac.sv:29$74_Y $xor$rtl/gf16_vec_mac.sv:29$73_Y $xor$rtl/gf16_vec_mac.sv:29$72_Y $xor$rtl/gf16_vec_mac.sv:29$71_Y $xor$rtl/gf16_vec_mac.sv:29$70_Y $xor$rtl/gf16_vec_mac.sv:29$69_Y $xor$rtl/gf16_vec_mac.sv:29$68_Y $xor$rtl/gf16_vec_mac.sv:29$67_Y $xor$rtl/gf16_vec_mac.sv:29$66_Y $xor$rtl/gf16_vec_mac.sv:29$65_Y $xor$rtl/gf16_vec_mac.sv:29$64_Y $xor$rtl/gf16_vec_mac.sv:29$63_Y $xor$rtl/gf16_vec_mac.sv:29$62_Y $xor$rtl/gf16_vec_mac.sv:29$61_Y $xor$rtl/gf16_vec_mac.sv:29$60_Y $xor$rtl/gf16_vec_mac.sv:29$59_Y $xor$rtl/gf16_vec_mac.sv:29$58_Y $xor$rtl/gf16_vec_mac.sv:29$57_Y $xor$rtl/gf16_vec_mac.sv:29$56_Y $xor$rtl/gf16_vec_mac.sv:29$55_Y $xor$rtl/gf16_vec_mac.sv:29$54_Y $xor$rtl/gf16_vec_mac.sv:29$53_Y $xor$rtl/gf16_vec_mac.sv:29$52_Y $xor$rtl/gf16_vec_mac.sv:29$51_Y $xor$rtl/gf16_vec_mac.sv:29$50_Y $xor$rtl/gf16_vec_mac.sv:29$49_Y $xor$rtl/gf16_vec_mac.sv:29$48_Y $xor$rtl/gf16_vec_mac.sv:29$47_Y $xor$rtl/gf16_vec_mac.sv:29$46_Y $xor$rtl/gf16_vec_mac.sv:29$45_Y $xor$rtl/gf16_vec_mac.sv:29$44_Y $xor$rtl/gf16_vec_mac.sv:29$43_Y $xor$rtl/gf16_vec_mac.sv:29$42_Y }, Q = \result).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gf16_vec_mac..
+Finding unused cells or wires in module \gf16_mul..
+Removed 7 unused cells and 120 unused wires.
+<suppressed ~9 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gf16_vec_mac.
+Optimizing module gf16_mul.
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gf16_vec_mac..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \gf16_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gf16_vec_mac.
+  Optimizing cells in module \gf16_mul.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gf16_vec_mac'.
+Computing hashes of 133 cells of `\gf16_vec_mac'.
+Finding duplicate cells in `\gf16_vec_mac'.
+Finding identical cells in module `\gf16_mul'.
+Computing hashes of 13 cells of `\gf16_mul'.
+Finding duplicate cells in `\gf16_mul'.
+Removed a total of 0 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gf16_vec_mac..
+Finding unused cells or wires in module \gf16_mul..
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gf16_vec_mac.
+Optimizing module gf16_mul.
+
+5.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+7. Executing CHECK pass (checking for obvious problems).
+Checking module gf16_vec_mac...
+Checking module gf16_mul...
+Found and reported 0 problems.
+
+8. Printing statistics.
+
+=== gf16_vec_mac ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       77 wires
+     1544 wire bits
+       75 public wires
+     1542 public wire bits
+       10 ports
+     1030 port bits
+       69 cells
+        1   $logic_not
+        1   $logic_or
+        1   $reduce_and
+        2   $sdffe
+       64   $xor
+       64 submodules
+       64   gf16_mul
+
+=== gf16_mul ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       23 wires
+      108 wire bits
+       10 public wires
+       65 public wire bits
+        3 ports
+       12 port bits
+       13 cells
+        7   $mux
+        3   $not
+        3   $xor
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      901 gf16_vec_mac
+       13 gf16_mul
+
+        +----------Count including submodules.
+        | 
+     1549 wires
+     8456 wire bits
+      715 public wires
+     5702 public wire bits
+      202 ports
+     1798 port bits
+        - memories
+        - memory bits
+        - processes
+      901 cells
+        1   $logic_not
+        1   $logic_or
+      448   $mux
+      192   $not
+        1   $reduce_and
+        2   $sdffe
+      256   $xor
+       64 submodules
+       64   gf16_mul
+
+End of script. Logfile hash: 0574bcb440, time: 0.03s, user: 0.03s, system: 0.02s, MEM: 24.14 MB peak
+Yosys 0.68 (git sha1 38e001a6f-dirty, Release, GNU /usr/bin/c++ 15.2.1)
+Time spent: 44% 3x read_verilog (0 sec), 14% 2x opt_clean (0 sec), ...

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10.2" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MAYO Hardware Benchmark Report</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="/home/rithams/mayo_verilog_reference/scripts/benchmark_report.css" />
+</head>
+<body>
+<h1 id="mayo-hardware-benchmark-report">MAYO Hardware Benchmark
+Report</h1>
+<p>Generated automatically on <code>2026-09-07T02:27:38+05:30</code> by
+<code>make benchmark</code>. This report measures the current
+SystemVerilog reference architecture using the paper MAYO-1 profile
+unless a row states otherwise.</p>
+<h2 id="executive-summary">Executive Summary</h2>
+<p>The RTL regression completed successfully with <strong>5
+self-checking testbenches passing</strong>. Cycle measurements below are
+deterministic RTL simulation results. They are not FPGA clock-frequency,
+area, power, or complete MAYO signature-throughput measurements.</p>
+<h2 id="environment">Environment</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host</td>
+<td><code>ritham-omenlaptop15ek0xxx</code></td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td><code>Linux 7.1.11-zen1-1-zen x86_64 GNU/Linux</code></td>
+</tr>
+<tr>
+<td>Simulator</td>
+<td><code>Icarus Verilog version 13.0 (stable) (v13_0-dirty)</code></td>
+</tr>
+<tr>
+<td>RTL source lines</td>
+<td>1370</td>
+</tr>
+<tr>
+<td>Complete regression wall time</td>
+<td>0.79 seconds</td>
+</tr>
+<tr>
+<td>Regression peak resident memory</td>
+<td>10704 KiB</td>
+</tr>
+</tbody>
+</table>
+<h2 id="functional-verification">Functional Verification</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th style="text-align: right;">Result</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RTL self-checking testbenches</td>
+<td style="text-align: right;">PASS</td>
+<td>5 of 5 emitted PASS</td>
+</tr>
+<tr>
+<td>AES-128</td>
+<td style="text-align: right;">PASS</td>
+<td>FIPS-197 known-answer vector</td>
+</tr>
+<tr>
+<td>AES-128-CTR</td>
+<td style="text-align: right;">PASS</td>
+<td>NIST SP 800-38A vector</td>
+</tr>
+<tr>
+<td>SHAKE-256</td>
+<td style="text-align: right;">PASS</td>
+<td>FIPS-202 empty-message vector</td>
+</tr>
+<tr>
+<td>GF16 ALU and masking primitive</td>
+<td style="text-align: right;">PASS</td>
+<td>Exhaustive arithmetic checks</td>
+</tr>
+<tr>
+<td>DMA transpose solver and scrub</td>
+<td style="text-align: right;">PASS</td>
+<td>Self-checking RTL tests</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cycle-measurements">Cycle Measurements</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Cycles</th>
+<th style="text-align: right;">Estimated latency at 100 MHz</th>
+<th style="text-align: right;">Estimated throughput at 100 MHz</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AES-128 block latency</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0.11 us</td>
+<td style="text-align: right;">9090909.09 ops/s</td>
+<td>Measured request-to-done latency</td>
+</tr>
+<tr>
+<td>SHAKE-256 empty input 64-byte output</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">0.90 us</td>
+<td style="text-align: right;">1111111.11 ops/s</td>
+<td>Measured request-to-final-byte latency</td>
+</tr>
+<tr>
+<td>KeyGen scheduler</td>
+<td style="text-align: right;">4866</td>
+<td style="text-align: right;">48.66 us</td>
+<td style="text-align: right;">20550.76 ops/s</td>
+<td>Measured with one-cycle accelerator acknowledgements</td>
+</tr>
+<tr>
+<td>ExpandSK sched</td>
+<td style="text-align: right;">8064</td>
+<td style="text-align: right;">80.64 us</td>
+<td style="text-align: right;">12400.79 ops/s</td>
+<td>Measured with one-cycle accelerator acknowledgements</td>
+</tr>
+<tr>
+<td>Sign scheduler</td>
+<td style="text-align: right;">9232</td>
+<td style="text-align: right;">92.32 us</td>
+<td style="text-align: right;">10831.89 ops/s</td>
+<td>Measured with one-cycle accelerator acknowledgements</td>
+</tr>
+<tr>
+<td>ExpandPK sched</td>
+<td style="text-align: right;">4351</td>
+<td style="text-align: right;">43.51 us</td>
+<td style="text-align: right;">22983.22 ops/s</td>
+<td>Measured with one-cycle accelerator acknowledgements</td>
+</tr>
+<tr>
+<td>Verify scheduler</td>
+<td style="text-align: right;">4400</td>
+<td style="text-align: right;">44.00 us</td>
+<td style="text-align: right;">22727.27 ops/s</td>
+<td>Measured with one-cycle accelerator acknowledgements</td>
+</tr>
+<tr>
+<td>GF16 SampleSolution interface latency</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.01 us</td>
+<td style="text-align: right;">100000000.00 ops/s</td>
+<td>Combinational elimination plus output register</td>
+</tr>
+<tr>
+<td>DMA conflict-free latency</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">0.47 us</td>
+<td style="text-align: right;">2127659.57 ops/s</td>
+<td>Architecture formula 5*K+2 for paper K=9</td>
+</tr>
+<tr>
+<td>Transpose 64x72 TAU=1</td>
+<td style="text-align: right;">9217</td>
+<td style="text-align: right;">92.17 us</td>
+<td style="text-align: right;">10849.52 ops/s</td>
+<td>Measured load transpose and store</td>
+</tr>
+<tr>
+<td>Transpose 64x72 TAU=2</td>
+<td style="text-align: right;">4609</td>
+<td style="text-align: right;">46.09 us</td>
+<td style="text-align: right;">21696.68 ops/s</td>
+<td>Measured load transpose and store</td>
+</tr>
+<tr>
+<td>Transpose 64x72 TAU=4</td>
+<td style="text-align: right;">2305</td>
+<td style="text-align: right;">23.05 us</td>
+<td style="text-align: right;">43383.95 ops/s</td>
+<td>Measured load transpose and store</td>
+</tr>
+<tr>
+<td>Transpose 64x72 TAU=8</td>
+<td style="text-align: right;">1153</td>
+<td style="text-align: right;">11.53 us</td>
+<td style="text-align: right;">86730.27 ops/s</td>
+<td>Measured load transpose and store</td>
+</tr>
+</tbody>
+</table>
+<h2 id="synthesis-metrics">Synthesis Metrics</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Result</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maximum clock frequency</td>
+<td>Not measured</td>
+<td>Requires a selected FPGA or ASIC technology and timing
+constraints</td>
+</tr>
+<tr>
+<td>LUT and flip-flop usage</td>
+<td>Not measured</td>
+<td>Device-specific synthesis required</td>
+</tr>
+<tr>
+<td>BRAM and DSP usage</td>
+<td>Not measured</td>
+<td>Device-specific memory mapping required</td>
+</tr>
+<tr>
+<td>Dynamic power and energy</td>
+<td>Not measured</td>
+<td>Requires placed-and-routed activity-aware analysis</td>
+</tr>
+<tr>
+<td>Full KeyGen Sign Verify throughput</td>
+<td>Not measured</td>
+<td>Encode decode data placement and automatic arithmetic execution
+remain externally acknowledged</td>
+</tr>
+</tbody>
+</table>
+<p>Once implementation frequency is available, use
+<code>latency = cycles / Fmax</code> and
+<code>throughput = Fmax / cycles</code>.</p>
+<h2 id="interpretation-and-limitations">Interpretation and
+Limitations</h2>
+<p>Scheduler rows use one-cycle acknowledgements and therefore represent
+ideal controller issue counts rather than complete cryptographic
+latency. The SampleSolution engine is currently combinational behind an
+output register, so its one-cycle interface latency does not describe
+its achievable clock period. The transpose comparison is directly
+useful: increasing TAU reduces cycle count while increasing parallel
+storage and routing.</p>
+<p>The maintained official MAYO parameter sets differ from the 2023
+paper parameters. Full comparison with published FPGA results requires
+selecting a target device, using matching parameters, completing the
+transaction-level datapath, and reporting post-route timing and
+utilization.</p>
+<h2 id="reproduction">Reproduction</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /home/rithams/mayo_verilog_reference</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> benchmark</span></code></pre></div>
+<p>Raw measurements are stored in
+<code>reports/mayo_benchmark_metrics.csv</code>; simulator logs are
+retained in <code>build/</code>.</p>
+</body>
+</html>

@@ -1,0 +1,4 @@
+PASS gf16_vec_mac
+PASS mayo_keygen_core
+PASS mayo_verify_core
+PASS mayo_sign_core elaboration (use Vivado for technology synthesis)
