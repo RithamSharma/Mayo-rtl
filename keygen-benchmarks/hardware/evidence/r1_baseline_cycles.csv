@@ -1,0 +1,3 @@
+case,cycles,aes_cycles,mm1_cycles,mm2_cycles,stalls,done_cycles
+official_kat_0,108786,52200,27376,25984,0,109250
+official_kat_1,108786,52200,27376,25984,0,109250

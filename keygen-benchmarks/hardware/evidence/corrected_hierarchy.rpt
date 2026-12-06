@@ -1,0 +1,71 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Sat Dec  5 16:20:14 2026
+| Host         : ritham-omenlaptop15ek0xxx running 64-bit Garuda Linux Temeraire
+| Command      : report_utilization -hierarchical -file corrected_hierarchy.rpt
+| Design       : mayo_keygen_fast_top
+| Device       : xc7k325tffg900-2
+| Speed File   : -2
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------+--------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|            Instance           |          Module          | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------------+--------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| mayo_keygen_fast_top          |                    (top) |      31072 |      30808 |     264 |    0 | 11072 |     32 |      0 |          0 |
+|   (mayo_keygen_fast_top)      |                    (top) |        425 |        425 |       0 |    0 |   829 |      0 |      0 |          0 |
+|   fifo                        |              stream_fifo |       1736 |       1560 |     176 |    0 |     7 |      0 |      0 |          0 |
+|   hash                        |            shake256_seed |       3598 |       3598 |       0 |    0 |  3592 |      0 |      0 |          0 |
+|   matrix                      |       mayo_matrix_engine |      10073 |       9985 |      88 |    0 |  2075 |     32 |      0 |          0 |
+|     (matrix)                  |       mayo_matrix_engine |        707 |        619 |      88 |    0 |  2075 |      0 |      0 |          0 |
+|     bank[0].mem               |         accumulator_bank |       1012 |       1012 |       0 |    0 |     0 |      4 |      0 |          0 |
+|     bank[1].mem               |      accumulator_bank_20 |       1017 |       1017 |       0 |    0 |     0 |      4 |      0 |          0 |
+|     bank[2].mem               |      accumulator_bank_21 |       1015 |       1015 |       0 |    0 |     0 |      4 |      0 |          0 |
+|     bank[3].mem               |      accumulator_bank_22 |       1787 |       1787 |       0 |    0 |     0 |      4 |      0 |          0 |
+|     bank[4].mem               |      accumulator_bank_23 |       1012 |       1012 |       0 |    0 |     0 |      4 |      0 |          0 |
+|     bank[5].mem               |      accumulator_bank_24 |       1012 |       1012 |       0 |    0 |     0 |      4 |      0 |          0 |
+|     bank[6].mem               |      accumulator_bank_25 |       1013 |       1013 |       0 |    0 |     0 |      4 |      0 |          0 |
+|     bank[7].mem               |      accumulator_bank_26 |       1539 |       1539 |       0 |    0 |     0 |      4 |      0 |          0 |
+|   producer                    |       coefficient_stream |      15246 |      15246 |       0 |    0 |  4569 |      0 |      0 |          0 |
+|     (producer)                |       coefficient_stream |        145 |        145 |       0 |    0 |    38 |      0 |      0 |          0 |
+|     dual.e0                   |         aes_block_engine |       7282 |       7282 |       0 |    0 |  1562 |      0 |      0 |          0 |
+|       (dual.e0)               |         aes_block_engine |       7154 |       7154 |       0 |    0 |  1562 |      0 |      0 |          0 |
+|       pipe.stage[10].round_fn |             aes_round_10 |        128 |        128 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[1].round_fn  |             aes_round_11 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[2].round_fn  |             aes_round_12 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[3].round_fn  |             aes_round_13 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[4].round_fn  |             aes_round_14 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[5].round_fn  |             aes_round_15 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[6].round_fn  |             aes_round_16 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[7].round_fn  |             aes_round_17 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[8].round_fn  |             aes_round_18 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[9].round_fn  |             aes_round_19 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|     dual.e1                   |       aes_block_engine_0 |       7287 |       7287 |       0 |    0 |  1419 |      0 |      0 |          0 |
+|       (dual.e1)               |       aes_block_engine_0 |       7159 |       7159 |       0 |    0 |  1419 |      0 |      0 |          0 |
+|       pipe.stage[10].round_fn |                aes_round |        128 |        128 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[1].round_fn  |              aes_round_1 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[2].round_fn  |              aes_round_2 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[3].round_fn  |              aes_round_3 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[4].round_fn  |              aes_round_4 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[5].round_fn  |              aes_round_5 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[6].round_fn  |              aes_round_6 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[7].round_fn  |              aes_round_7 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[8].round_fn  |              aes_round_8 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       pipe.stage[9].round_fn  |              aes_round_9 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|     expand                    |           aes_key_expand |        534 |        534 |       0 |    0 |  1550 |      0 |      0 |          0 |
+|       (expand)                |           aes_key_expand |        502 |        502 |       0 |    0 |  1550 |      0 |      0 |          0 |
+|       sbox                    | aes_sbox__parameterized0 |         32 |         32 |       0 |    0 |     0 |      0 |      0 |          0 |
++-------------------------------+--------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

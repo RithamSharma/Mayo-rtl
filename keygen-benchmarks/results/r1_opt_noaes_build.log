@@ -1,0 +1,33 @@
+CMake Warning (deprecated) at CMakeLists.txt:3 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/327a2b1dbccf/mayo-benchmark/sources/r1/build_opt_noaes
+[ 50%] Built target mayo_common_test
+[ 83%] Built target mayo_1_test
+[100%] Built target mayo_test_kat_MAYO_1
+[ 62%] Built target mayo_common_sys
+[100%] Built target mayo_1
+[ 54%] Built target mayo_common_test
+[ 90%] Built target mayo_2_test
+[100%] Built target mayo_test_kat_MAYO_2
+[ 55%] Built target mayo_common_sys
+[100%] Built target mayo_2
+[ 54%] Built target mayo_common_test
+[ 81%] Built target mayo_3_test
+[100%] Built target mayo_test_kat_MAYO_3
+[ 55%] Built target mayo_common_sys
+[100%] Built target mayo_3
+[ 54%] Built target mayo_common_test
+[ 81%] Built target mayo_5_test
+[100%] Built target mayo_test_kat_MAYO_5
+[ 55%] Built target mayo_common_sys
+[100%] Built target mayo_5

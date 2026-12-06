@@ -1,0 +1,32 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Fri Dec  4 23:14:00 2026
+| Host         : ritham-omenlaptop15ek0xxx running 64-bit Garuda Linux Temeraire
+| Command      : report_utilization -hierarchical -file mayo_reports/hierarchical.rpt
+| Design       : mayo_keygen_top
+| Device       : xc7k325tffg900-2
+| Speed File   : -2
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------+---------------+------------+------------+---------+------+------+--------+--------+------------+
+|       Instance      |     Module    | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++---------------------+---------------+------------+------------+---------+------+------+--------+--------+------------+
+| mayo_keygen_top     |         (top) |      11859 |      11175 |     684 |    0 | 9520 |      0 |     10 |          0 |
+|   (mayo_keygen_top) |         (top) |       7470 |       6786 |     684 |    0 | 5658 |      0 |      0 |          0 |
+|   aes               |        aes128 |        669 |        669 |       0 |    0 |  270 |      0 |     10 |          0 |
+|   hash              | shake256_seed |       3724 |       3724 |       0 |    0 | 3592 |      0 |      0 |          0 |
++---------------------+---------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

@@ -1,0 +1,1342 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog -sv rtl/gf16.sv rtl/accumulator_bank.sv rtl/mayo_matrix_engine.sv; hierarchy -top mayo_matrix_engine; proc; opt; memory_collect; check; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/gf16.sv
+Parsing SystemVerilog input from `rtl/gf16.sv' to AST representation.
+Generating RTLIL representation for module `\gf16_mul'.
+Generating RTLIL representation for module `\gf16_scalar_precompute'.
+Generating RTLIL representation for module `\gf16_vector_mac'.
+Generating RTLIL representation for module `\bitslice_decode'.
+Generating RTLIL representation for module `\bitslice_encode'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/accumulator_bank.sv
+Parsing SystemVerilog input from `rtl/accumulator_bank.sv' to AST representation.
+Warning: Encountered `translate_off' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using a portable and standards-compliant construct such as `ifdef is recommended!
+Generating RTLIL representation for module `\accumulator_bank'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/mayo_matrix_engine.sv
+Parsing SystemVerilog input from `rtl/mayo_matrix_engine.sv' to AST representation.
+Generating RTLIL representation for module `\mayo_matrix_engine'.
+Warning: Replacing memory \row_acc with list of registers. See rtl/mayo_matrix_engine.sv:185
+Successfully finished Verilog frontend.
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1. Analyzing design hierarchy..
+Top module:  \mayo_matrix_engine
+Used module:     \accumulator_bank
+Used module:     \gf16_vector_mac
+Used module:         \gf16_scalar_precompute
+Used module:     \bitslice_encode
+Used module:     \bitslice_decode
+Parameter \DEPTH = 8
+
+4.2. Executing AST frontend in derive mode using pre-parsed AST for module `\accumulator_bank'.
+Parameter \DEPTH = 8
+Generating RTLIL representation for module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Parameter \DEPTH = 8
+Found cached RTLIL representation for module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Parameter \DEPTH = 8
+Found cached RTLIL representation for module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Parameter \DEPTH = 8
+Found cached RTLIL representation for module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Parameter \DEPTH = 8
+Found cached RTLIL representation for module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Parameter \DEPTH = 8
+Found cached RTLIL representation for module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Parameter \DEPTH = 8
+Found cached RTLIL representation for module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Parameter \DEPTH = 8
+Found cached RTLIL representation for module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+
+4.3. Executing AST frontend in derive mode using pre-parsed AST for module `\gf16_vector_mac'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+Generating RTLIL representation for module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+Found cached RTLIL representation for module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+Found cached RTLIL representation for module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+Found cached RTLIL representation for module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+Found cached RTLIL representation for module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+Found cached RTLIL representation for module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+Found cached RTLIL representation for module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+Found cached RTLIL representation for module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Reprocessing module mayo_matrix_engine because instantiated module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000 has become available.
+Generating RTLIL representation for module `\mayo_matrix_engine'.
+Warning: Replacing memory \row_acc with list of registers. See rtl/mayo_matrix_engine.sv:185
+
+4.4. Analyzing design hierarchy..
+Top module:  \mayo_matrix_engine
+Used module:     \accumulator_bank
+Used module:     \gf16_vector_mac
+Used module:         \gf16_scalar_precompute
+Used module:     \bitslice_encode
+Used module:     \bitslice_decode
+Parameter \DEPTH = 8
+Found cached RTLIL representation for module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Parameter \DEPTH = 8
+Found cached RTLIL representation for module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Parameter \DEPTH = 8
+Found cached RTLIL representation for module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Parameter \DEPTH = 8
+Found cached RTLIL representation for module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Parameter \DEPTH = 8
+Found cached RTLIL representation for module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Parameter \DEPTH = 8
+Found cached RTLIL representation for module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Parameter \DEPTH = 8
+Found cached RTLIL representation for module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Parameter \DEPTH = 8
+Found cached RTLIL representation for module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+Found cached RTLIL representation for module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+Found cached RTLIL representation for module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+Found cached RTLIL representation for module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+Found cached RTLIL representation for module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+Found cached RTLIL representation for module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+Found cached RTLIL representation for module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+Found cached RTLIL representation for module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Parameter \LANES = 64
+Parameter \SHARED = 1
+Parameter \FUSED = 1
+Found cached RTLIL representation for module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+
+4.5. Analyzing design hierarchy..
+Top module:  \mayo_matrix_engine
+Used module:     $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000
+Used module:     $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac
+Used module:         \gf16_scalar_precompute
+Used module:     \bitslice_encode
+Used module:     \bitslice_decode
+
+4.6. Analyzing design hierarchy..
+Top module:  \mayo_matrix_engine
+Used module:     $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000
+Used module:     $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac
+Used module:         \gf16_scalar_precompute
+Used module:     \bitslice_encode
+Used module:     \bitslice_decode
+Removing unused module `\accumulator_bank'.
+Removing unused module `\gf16_vector_mac'.
+Removing unused module `\gf16_mul'.
+Removed 3 unused modules.
+
+5. Executing PROC pass (convert processes to netlists).
+
+5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:90$proc$1915 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:90$proc$1915 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:90$proc$1912 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:90$proc$1912 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:89$proc$1909 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:89$proc$1909 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:90$proc$1905 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:90$proc$1905 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:90$proc$1902 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:90$proc$1902 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:89$proc$1899 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:89$proc$1899 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:90$proc$1895 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:90$proc$1895 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:90$proc$1892 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:90$proc$1892 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:89$proc$1889 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:89$proc$1889 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:90$proc$1885 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:90$proc$1885 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:90$proc$1882 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:90$proc$1882 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:89$proc$1879 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:89$proc$1879 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:90$proc$1875 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:90$proc$1875 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:90$proc$1872 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:90$proc$1872 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:89$proc$1869 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:89$proc$1869 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:90$proc$1865 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:90$proc$1865 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:90$proc$1862 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:90$proc$1862 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:89$proc$1859 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:89$proc$1859 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:90$proc$1855 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:90$proc$1855 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:90$proc$1852 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:90$proc$1852 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:89$proc$1849 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:89$proc$1849 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:90$proc$1845 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:90$proc$1845 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:90$proc$1842 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:90$proc$1842 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:89$proc$1839 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:89$proc$1839 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:161$proc$1836 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:161$proc$1836 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:160$proc$1833 in module mayo_matrix_engine.
+Marked 1 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:160$proc$1833 in module mayo_matrix_engine.
+Marked 2 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:183$proc$1821 in module mayo_matrix_engine.
+Marked 2 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:183$proc$1809 in module mayo_matrix_engine.
+Marked 2 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:183$proc$1797 in module mayo_matrix_engine.
+Marked 2 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:183$proc$1785 in module mayo_matrix_engine.
+Marked 2 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:183$proc$1773 in module mayo_matrix_engine.
+Marked 2 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:183$proc$1761 in module mayo_matrix_engine.
+Marked 2 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:183$proc$1749 in module mayo_matrix_engine.
+Marked 2 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:183$proc$1737 in module mayo_matrix_engine.
+Removed 1 dead cases from process $rtl/mayo_matrix_engine.sv:198$proc$1408 in module mayo_matrix_engine.
+Marked 12 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:198$proc$1408 in module mayo_matrix_engine.
+Marked 2 switch rules as full_case in process $rtl/mayo_matrix_engine.sv:29$proc$1369 in module mayo_matrix_engine.
+Marked 2 switch rules as full_case in process $rtl/accumulator_bank.sv:13$proc$765 in module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.
+Removed a total of 27 dead cases.
+
+5.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 59 assignments to connections.
+
+5.4. Executing PROC_INIT pass (extract init attributes).
+
+5.5. Executing PROC_ARST pass (detect async resets in processes).
+
+5.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~86 debug messages>
+
+5.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1926'.
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1925'.
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1924'.
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1923'.
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1922'.
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1921'.
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1920'.
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1919'.
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1918'.
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1915'.
+     1/1: $1$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:90$1366_DATA[255:0]$1917
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1912'.
+     1/1: $1$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:90$1365_DATA[255:0]$1914
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1909'.
+     1/1: $1$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:89$1364_DATA[255:0]$1911
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1908'.
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1905'.
+     1/1: $1$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:90$1363_DATA[255:0]$1907
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1902'.
+     1/1: $1$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:90$1362_DATA[255:0]$1904
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1899'.
+     1/1: $1$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:89$1361_DATA[255:0]$1901
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1898'.
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1895'.
+     1/1: $1$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:90$1360_DATA[255:0]$1897
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1892'.
+     1/1: $1$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:90$1359_DATA[255:0]$1894
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1889'.
+     1/1: $1$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:89$1358_DATA[255:0]$1891
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1888'.
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1885'.
+     1/1: $1$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:90$1357_DATA[255:0]$1887
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1882'.
+     1/1: $1$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:90$1356_DATA[255:0]$1884
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1879'.
+     1/1: $1$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:89$1355_DATA[255:0]$1881
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1878'.
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1875'.
+     1/1: $1$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:90$1354_DATA[255:0]$1877
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1872'.
+     1/1: $1$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:90$1353_DATA[255:0]$1874
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1869'.
+     1/1: $1$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:89$1352_DATA[255:0]$1871
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1868'.
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1865'.
+     1/1: $1$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:90$1351_DATA[255:0]$1867
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1862'.
+     1/1: $1$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:90$1350_DATA[255:0]$1864
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1859'.
+     1/1: $1$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:89$1349_DATA[255:0]$1861
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1858'.
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1855'.
+     1/1: $1$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:90$1348_DATA[255:0]$1857
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1852'.
+     1/1: $1$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:90$1347_DATA[255:0]$1854
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1849'.
+     1/1: $1$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:89$1346_DATA[255:0]$1851
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1848'.
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1845'.
+     1/1: $1$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:90$1345_DATA[255:0]$1847
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1842'.
+     1/1: $1$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:90$1344_DATA[255:0]$1844
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1839'.
+     1/1: $1$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:89$1343_DATA[255:0]$1841
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:161$proc$1836'.
+     1/1: $1$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:161$1342_DATA[255:0]$1838
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:160$proc$1833'.
+     1/1: $1$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:160$1341_DATA[255:0]$1835
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1821'.
+     1/1: $0\row_acc[7][255:0]
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1809'.
+     1/1: $0\row_acc[6][255:0]
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1797'.
+     1/1: $0\row_acc[5][255:0]
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1785'.
+     1/1: $0\row_acc[4][255:0]
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1773'.
+     1/1: $0\row_acc[3][255:0]
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1761'.
+     1/1: $0\row_acc[2][255:0]
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1749'.
+     1/1: $0\row_acc[1][255:0]
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1737'.
+     1/1: $0\row_acc[0][255:0]
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+     1/14: $0\done[0:0]
+     2/14: $0\pending[0:0]
+     3/14: $0\pend_second[0:0]
+     4/14: $0\pend_lane[5:0]
+     5/14: $0\pend_group[2:0]
+     6/14: $0\pend_i[2:0]
+     7/14: $0\second_term[0:0]
+     8/14: $0\mm2_i[2:0]
+     9/14: $0\group_q[2:0]
+    10/14: $0\lane_q[5:0]
+    11/14: $0\expect_p2[0:0]
+    12/14: $0\expect_col[5:0]
+    13/14: $0\row_q[5:0]
+    14/14: $0\state[1:0]
+Creating decoders for process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:29$proc$1369'.
+     1/8: $2$memwr$\oil$rtl/mayo_matrix_engine.sv:31$1368_EN[31:0]$1384
+     2/8: $2$memwr$\oil$rtl/mayo_matrix_engine.sv:31$1368_DATA[31:0]$1383
+     3/8: $2$memwr$\oil$rtl/mayo_matrix_engine.sv:31$1368_ADDR[5:0]$1382
+     4/8: $1$memwr$\oil$rtl/mayo_matrix_engine.sv:30$1367_EN[31:0]$1378
+     5/8: $1$memwr$\oil$rtl/mayo_matrix_engine.sv:30$1367_ADDR[5:0]$1377
+     6/8: $1$memwr$\oil$rtl/mayo_matrix_engine.sv:31$1368_EN[31:0]$1381
+     7/8: $1$memwr$\oil$rtl/mayo_matrix_engine.sv:31$1368_DATA[31:0]$1380
+     8/8: $1$memwr$\oil$rtl/mayo_matrix_engine.sv:31$1368_ADDR[5:0]$1379
+Creating decoders for process `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.$rtl/accumulator_bank.sv:13$proc$765'.
+     1/4: $1$memwr$\mem$rtl/accumulator_bank.sv:14$764_EN[255:0]$771
+     2/4: $1$memwr$\mem$rtl/accumulator_bank.sv:14$764_DATA[255:0]$770
+     3/4: $1$memwr$\mem$rtl/accumulator_bank.sv:14$764_ADDR[31:0]$769
+     4/4: $0\rd_data[255:0]
+Creating decoders for process `\gf16_scalar_precompute.$rtl/gf16.sv:26$proc$48'.
+Creating decoders for process `\gf16_scalar_precompute.$rtl/gf16.sv:25$proc$43'.
+Creating decoders for process `\gf16_scalar_precompute.$rtl/gf16.sv:24$proc$38'.
+
+5.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\mayo_matrix_engine.\bank_dout[7]' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1926'.
+No latch inferred for signal `\mayo_matrix_engine.\bank_dout[6]' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1925'.
+No latch inferred for signal `\mayo_matrix_engine.\bank_dout[5]' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1924'.
+No latch inferred for signal `\mayo_matrix_engine.\bank_dout[4]' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1923'.
+No latch inferred for signal `\mayo_matrix_engine.\bank_dout[3]' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1922'.
+No latch inferred for signal `\mayo_matrix_engine.\bank_dout[2]' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1921'.
+No latch inferred for signal `\mayo_matrix_engine.\bank_dout[1]' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1920'.
+No latch inferred for signal `\mayo_matrix_engine.\bank_dout[0]' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1919'.
+No latch inferred for signal `\mayo_matrix_engine.\mac_y[7]' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1918'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:90$1366_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1915'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:90$1365_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1912'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:89$1364_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1909'.
+No latch inferred for signal `\mayo_matrix_engine.\mac_y[6]' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1908'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:90$1363_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1905'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:90$1362_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1902'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:89$1361_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1899'.
+No latch inferred for signal `\mayo_matrix_engine.\mac_y[5]' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1898'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:90$1360_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1895'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:90$1359_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1892'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:89$1358_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1889'.
+No latch inferred for signal `\mayo_matrix_engine.\mac_y[4]' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1888'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:90$1357_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1885'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:90$1356_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1882'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:89$1355_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1879'.
+No latch inferred for signal `\mayo_matrix_engine.\mac_y[3]' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1878'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:90$1354_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1875'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:90$1353_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1872'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:89$1352_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1869'.
+No latch inferred for signal `\mayo_matrix_engine.\mac_y[2]' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1868'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:90$1351_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1865'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:90$1350_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1862'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:89$1349_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1859'.
+No latch inferred for signal `\mayo_matrix_engine.\mac_y[1]' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1858'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:90$1348_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1855'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:90$1347_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1852'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:89$1346_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1849'.
+No latch inferred for signal `\mayo_matrix_engine.\mac_y[0]' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1848'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:90$1345_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1845'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:90$1344_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1842'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\row_acc$rtl/mayo_matrix_engine.sv:89$1343_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1839'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:161$1342_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:161$proc$1836'.
+No latch inferred for signal `\mayo_matrix_engine.$mem2reg_rd$\bank_dout$rtl/mayo_matrix_engine.sv:160$1341_DATA' from process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:160$proc$1833'.
+No latch inferred for signal `\gf16_scalar_precompute.\xt$func$rtl/gf16.sv:26$34.$result' from process `\gf16_scalar_precompute.$rtl/gf16.sv:26$proc$48'.
+No latch inferred for signal `\gf16_scalar_precompute.\xt$func$rtl/gf16.sv:25$33.$result' from process `\gf16_scalar_precompute.$rtl/gf16.sv:25$proc$43'.
+No latch inferred for signal `\gf16_scalar_precompute.\xt$func$rtl/gf16.sv:24$32.$result' from process `\gf16_scalar_precompute.$rtl/gf16.sv:24$proc$38'.
+
+5.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\mayo_matrix_engine.\row_acc[7]' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1821'.
+  created $dff cell `$procdff$2539' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\row_acc[6]' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1809'.
+  created $dff cell `$procdff$2540' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\row_acc[5]' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1797'.
+  created $dff cell `$procdff$2541' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\row_acc[4]' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1785'.
+  created $dff cell `$procdff$2542' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\row_acc[3]' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1773'.
+  created $dff cell `$procdff$2543' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\row_acc[2]' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1761'.
+  created $dff cell `$procdff$2544' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\row_acc[1]' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1749'.
+  created $dff cell `$procdff$2545' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\row_acc[0]' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1737'.
+  created $dff cell `$procdff$2546' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\done' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+  created $dff cell `$procdff$2547' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\state' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+  created $dff cell `$procdff$2548' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\row_q' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+  created $dff cell `$procdff$2549' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\expect_col' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+  created $dff cell `$procdff$2550' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\expect_p2' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+  created $dff cell `$procdff$2551' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\lane_q' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+  created $dff cell `$procdff$2552' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\group_q' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+  created $dff cell `$procdff$2553' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\mm2_i' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+  created $dff cell `$procdff$2554' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\second_term' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+  created $dff cell `$procdff$2555' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\pending' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+  created $dff cell `$procdff$2556' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\pend_i' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+  created $dff cell `$procdff$2557' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\pend_group' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+  created $dff cell `$procdff$2558' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\pend_lane' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+  created $dff cell `$procdff$2559' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.\pend_second' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+  created $dff cell `$procdff$2560' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.$memwr$\oil$rtl/mayo_matrix_engine.sv:30$1367_ADDR' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:29$proc$1369'.
+  created $dff cell `$procdff$2561' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.$memwr$\oil$rtl/mayo_matrix_engine.sv:30$1367_EN' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:29$proc$1369'.
+  created $dff cell `$procdff$2562' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.$memwr$\oil$rtl/mayo_matrix_engine.sv:31$1368_ADDR' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:29$proc$1369'.
+  created $dff cell `$procdff$2563' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.$memwr$\oil$rtl/mayo_matrix_engine.sv:31$1368_DATA' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:29$proc$1369'.
+  created $dff cell `$procdff$2564' with positive edge clock.
+Creating register for signal `\mayo_matrix_engine.$memwr$\oil$rtl/mayo_matrix_engine.sv:31$1368_EN' using process `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:29$proc$1369'.
+  created $dff cell `$procdff$2565' with positive edge clock.
+Creating register for signal `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.\rd_data' using process `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.$rtl/accumulator_bank.sv:13$proc$765'.
+  created $dff cell `$procdff$2566' with positive edge clock.
+Creating register for signal `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.$memwr$\mem$rtl/accumulator_bank.sv:14$764_ADDR' using process `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.$rtl/accumulator_bank.sv:13$proc$765'.
+  created $dff cell `$procdff$2567' with positive edge clock.
+Creating register for signal `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.$memwr$\mem$rtl/accumulator_bank.sv:14$764_DATA' using process `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.$rtl/accumulator_bank.sv:13$proc$765'.
+  created $dff cell `$procdff$2568' with positive edge clock.
+Creating register for signal `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.$memwr$\mem$rtl/accumulator_bank.sv:14$764_EN' using process `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.$rtl/accumulator_bank.sv:13$proc$765'.
+  created $dff cell `$procdff$2569' with positive edge clock.
+
+5.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1926'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1925'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1924'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1923'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1922'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1921'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1920'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:155$proc$1919'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1918'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1915'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1915'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1912'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1912'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1909'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1909'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1908'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1905'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1905'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1902'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1902'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1899'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1899'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1898'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1895'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1895'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1892'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1892'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1889'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1889'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1888'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1885'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1885'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1882'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1882'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1879'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1879'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1878'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1875'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1875'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1872'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1872'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1869'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1869'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1868'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1865'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1865'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1862'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1862'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1859'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1859'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1858'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1855'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1855'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1852'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1852'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1849'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1849'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:113$proc$1848'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1845'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1845'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1842'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:90$proc$1842'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1839'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:89$proc$1839'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:161$proc$1836'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:161$proc$1836'.
+Found and cleaned up 1 empty switch in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:160$proc$1833'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:160$proc$1833'.
+Found and cleaned up 5 empty switches in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1821'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1821'.
+Found and cleaned up 5 empty switches in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1809'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1809'.
+Found and cleaned up 5 empty switches in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1797'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1797'.
+Found and cleaned up 5 empty switches in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1785'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1785'.
+Found and cleaned up 5 empty switches in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1773'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1773'.
+Found and cleaned up 5 empty switches in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1761'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1761'.
+Found and cleaned up 5 empty switches in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1749'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1749'.
+Found and cleaned up 5 empty switches in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1737'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:183$proc$1737'.
+Found and cleaned up 15 empty switches in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:198$proc$1408'.
+Found and cleaned up 2 empty switches in `\mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:29$proc$1369'.
+Removing empty process `mayo_matrix_engine.$rtl/mayo_matrix_engine.sv:29$proc$1369'.
+Found and cleaned up 3 empty switches in `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.$rtl/accumulator_bank.sv:13$proc$765'.
+Removing empty process `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.$rtl/accumulator_bank.sv:13$proc$765'.
+Removing empty process `gf16_scalar_precompute.$rtl/gf16.sv:26$proc$48'.
+Removing empty process `gf16_scalar_precompute.$rtl/gf16.sv:25$proc$43'.
+Removing empty process `gf16_scalar_precompute.$rtl/gf16.sv:24$proc$38'.
+Cleaned up 86 empty switches.
+
+5.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mayo_matrix_engine.
+<suppressed ~384 debug messages>
+Optimizing module bitslice_encode.
+Optimizing module bitslice_decode.
+Optimizing module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.
+Optimizing module gf16_scalar_precompute.
+Optimizing module $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac.
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mayo_matrix_engine.
+<suppressed ~3 debug messages>
+Optimizing module bitslice_encode.
+Optimizing module bitslice_decode.
+Optimizing module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.
+Optimizing module gf16_scalar_precompute.
+Optimizing module $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mayo_matrix_engine'.
+Computing hashes of 557 cells of `\mayo_matrix_engine'.
+Finding duplicate cells in `\mayo_matrix_engine'.
+Computing hashes of 461 cells of `\mayo_matrix_engine'.
+Finding duplicate cells in `\mayo_matrix_engine'.
+Computing hashes of 439 cells of `\mayo_matrix_engine'.
+Finding duplicate cells in `\mayo_matrix_engine'.
+Computing hashes of 425 cells of `\mayo_matrix_engine'.
+Finding duplicate cells in `\mayo_matrix_engine'.
+Computing hashes of 418 cells of `\mayo_matrix_engine'.
+Finding duplicate cells in `\mayo_matrix_engine'.
+<suppressed ~417 debug messages>
+Finding identical cells in module `\bitslice_encode'.
+Computing hashes of 0 cells of `\bitslice_encode'.
+Finding duplicate cells in `\bitslice_encode'.
+Finding identical cells in module `\bitslice_decode'.
+Computing hashes of 0 cells of `\bitslice_decode'.
+Finding duplicate cells in `\bitslice_decode'.
+Finding identical cells in module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Computing hashes of 11 cells of `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Finding duplicate cells in `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Finding identical cells in module `\gf16_scalar_precompute'.
+Computing hashes of 3 cells of `\gf16_scalar_precompute'.
+Finding duplicate cells in `\gf16_scalar_precompute'.
+Finding identical cells in module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Computing hashes of 513 cells of `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Finding duplicate cells in `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Removed a total of 139 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mayo_matrix_engine..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/9 on $pmux $procmux$1999.
+    dead port 2/9 on $pmux $procmux$1999.
+    dead port 4/9 on $pmux $procmux$1999.
+    dead port 5/9 on $pmux $procmux$1999.
+    dead port 6/9 on $pmux $procmux$1999.
+    dead port 7/9 on $pmux $procmux$1999.
+    dead port 8/9 on $pmux $procmux$1999.
+    dead port 9/9 on $pmux $procmux$1999.
+    dead port 1/9 on $pmux $procmux$2035.
+    dead port 2/9 on $pmux $procmux$2035.
+    dead port 3/9 on $pmux $procmux$2035.
+    dead port 4/9 on $pmux $procmux$2035.
+    dead port 6/9 on $pmux $procmux$2035.
+    dead port 7/9 on $pmux $procmux$2035.
+    dead port 8/9 on $pmux $procmux$2035.
+    dead port 9/9 on $pmux $procmux$2035.
+    dead port 1/9 on $pmux $procmux$2089.
+    dead port 2/9 on $pmux $procmux$2089.
+    dead port 3/9 on $pmux $procmux$2089.
+    dead port 4/9 on $pmux $procmux$2089.
+    dead port 5/9 on $pmux $procmux$2089.
+    dead port 6/9 on $pmux $procmux$2089.
+    dead port 8/9 on $pmux $procmux$2089.
+    dead port 9/9 on $pmux $procmux$2089.
+    dead port 1/9 on $pmux $procmux$2071.
+    dead port 2/9 on $pmux $procmux$2071.
+    dead port 3/9 on $pmux $procmux$2071.
+    dead port 4/9 on $pmux $procmux$2071.
+    dead port 5/9 on $pmux $procmux$2071.
+    dead port 7/9 on $pmux $procmux$2071.
+    dead port 8/9 on $pmux $procmux$2071.
+    dead port 9/9 on $pmux $procmux$2071.
+    dead port 1/9 on $pmux $procmux$1990.
+    dead port 2/9 on $pmux $procmux$1990.
+    dead port 4/9 on $pmux $procmux$1990.
+    dead port 5/9 on $pmux $procmux$1990.
+    dead port 6/9 on $pmux $procmux$1990.
+    dead port 7/9 on $pmux $procmux$1990.
+    dead port 8/9 on $pmux $procmux$1990.
+    dead port 9/9 on $pmux $procmux$1990.
+    dead port 1/9 on $pmux $procmux$2017.
+    dead port 2/9 on $pmux $procmux$2017.
+    dead port 3/9 on $pmux $procmux$2017.
+    dead port 5/9 on $pmux $procmux$2017.
+    dead port 6/9 on $pmux $procmux$2017.
+    dead port 7/9 on $pmux $procmux$2017.
+    dead port 8/9 on $pmux $procmux$2017.
+    dead port 9/9 on $pmux $procmux$2017.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:134$ternary$1717.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:134$ternary$1717.
+    dead port 1/9 on $pmux $procmux$2044.
+    dead port 2/9 on $pmux $procmux$2044.
+    dead port 3/9 on $pmux $procmux$2044.
+    dead port 4/9 on $pmux $procmux$2044.
+    dead port 6/9 on $pmux $procmux$2044.
+    dead port 7/9 on $pmux $procmux$2044.
+    dead port 8/9 on $pmux $procmux$2044.
+    dead port 9/9 on $pmux $procmux$2044.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:132$ternary$1711.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:132$ternary$1711.
+    dead port 1/9 on $pmux $procmux$1981.
+    dead port 2/9 on $pmux $procmux$1981.
+    dead port 4/9 on $pmux $procmux$1981.
+    dead port 5/9 on $pmux $procmux$1981.
+    dead port 6/9 on $pmux $procmux$1981.
+    dead port 7/9 on $pmux $procmux$1981.
+    dead port 8/9 on $pmux $procmux$1981.
+    dead port 9/9 on $pmux $procmux$1981.
+    dead port 1/9 on $pmux $procmux$2098.
+    dead port 2/9 on $pmux $procmux$2098.
+    dead port 3/9 on $pmux $procmux$2098.
+    dead port 4/9 on $pmux $procmux$2098.
+    dead port 5/9 on $pmux $procmux$2098.
+    dead port 6/9 on $pmux $procmux$2098.
+    dead port 8/9 on $pmux $procmux$2098.
+    dead port 9/9 on $pmux $procmux$2098.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:134$ternary$1688.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:134$ternary$1688.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:132$ternary$1682.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:132$ternary$1682.
+    dead port 1/2 on $mux $procmux$2508.
+    dead port 1/9 on $pmux $procmux$2107.
+    dead port 2/9 on $pmux $procmux$2107.
+    dead port 3/9 on $pmux $procmux$2107.
+    dead port 4/9 on $pmux $procmux$2107.
+    dead port 5/9 on $pmux $procmux$2107.
+    dead port 6/9 on $pmux $procmux$2107.
+    dead port 8/9 on $pmux $procmux$2107.
+    dead port 9/9 on $pmux $procmux$2107.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:134$ternary$1659.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:134$ternary$1659.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:132$ternary$1653.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:132$ternary$1653.
+    dead port 1/9 on $pmux $procmux$2008.
+    dead port 2/9 on $pmux $procmux$2008.
+    dead port 3/9 on $pmux $procmux$2008.
+    dead port 5/9 on $pmux $procmux$2008.
+    dead port 6/9 on $pmux $procmux$2008.
+    dead port 7/9 on $pmux $procmux$2008.
+    dead port 8/9 on $pmux $procmux$2008.
+    dead port 9/9 on $pmux $procmux$2008.
+    dead port 2/9 on $pmux $procmux$1927.
+    dead port 3/9 on $pmux $procmux$1927.
+    dead port 4/9 on $pmux $procmux$1927.
+    dead port 5/9 on $pmux $procmux$1927.
+    dead port 6/9 on $pmux $procmux$1927.
+    dead port 7/9 on $pmux $procmux$1927.
+    dead port 8/9 on $pmux $procmux$1927.
+    dead port 9/9 on $pmux $procmux$1927.
+    dead port 1/9 on $pmux $procmux$1972.
+    dead port 3/9 on $pmux $procmux$1972.
+    dead port 4/9 on $pmux $procmux$1972.
+    dead port 5/9 on $pmux $procmux$1972.
+    dead port 6/9 on $pmux $procmux$1972.
+    dead port 7/9 on $pmux $procmux$1972.
+    dead port 8/9 on $pmux $procmux$1972.
+    dead port 9/9 on $pmux $procmux$1972.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:134$ternary$1630.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:134$ternary$1630.
+    dead port 1/9 on $pmux $procmux$2116.
+    dead port 2/9 on $pmux $procmux$2116.
+    dead port 3/9 on $pmux $procmux$2116.
+    dead port 4/9 on $pmux $procmux$2116.
+    dead port 5/9 on $pmux $procmux$2116.
+    dead port 6/9 on $pmux $procmux$2116.
+    dead port 7/9 on $pmux $procmux$2116.
+    dead port 9/9 on $pmux $procmux$2116.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:132$ternary$1624.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:132$ternary$1624.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:134$ternary$1601.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:134$ternary$1601.
+    dead port 1/9 on $pmux $procmux$2053.
+    dead port 2/9 on $pmux $procmux$2053.
+    dead port 3/9 on $pmux $procmux$2053.
+    dead port 4/9 on $pmux $procmux$2053.
+    dead port 6/9 on $pmux $procmux$2053.
+    dead port 7/9 on $pmux $procmux$2053.
+    dead port 8/9 on $pmux $procmux$2053.
+    dead port 9/9 on $pmux $procmux$2053.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:132$ternary$1595.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:132$ternary$1595.
+    dead port 1/9 on $pmux $procmux$2125.
+    dead port 2/9 on $pmux $procmux$2125.
+    dead port 3/9 on $pmux $procmux$2125.
+    dead port 4/9 on $pmux $procmux$2125.
+    dead port 5/9 on $pmux $procmux$2125.
+    dead port 6/9 on $pmux $procmux$2125.
+    dead port 7/9 on $pmux $procmux$2125.
+    dead port 9/9 on $pmux $procmux$2125.
+    dead port 1/9 on $pmux $procmux$1963.
+    dead port 3/9 on $pmux $procmux$1963.
+    dead port 4/9 on $pmux $procmux$1963.
+    dead port 5/9 on $pmux $procmux$1963.
+    dead port 6/9 on $pmux $procmux$1963.
+    dead port 7/9 on $pmux $procmux$1963.
+    dead port 8/9 on $pmux $procmux$1963.
+    dead port 9/9 on $pmux $procmux$1963.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:134$ternary$1572.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:134$ternary$1572.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:132$ternary$1566.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:132$ternary$1566.
+    dead port 1/9 on $pmux $procmux$2134.
+    dead port 2/9 on $pmux $procmux$2134.
+    dead port 3/9 on $pmux $procmux$2134.
+    dead port 4/9 on $pmux $procmux$2134.
+    dead port 5/9 on $pmux $procmux$2134.
+    dead port 6/9 on $pmux $procmux$2134.
+    dead port 7/9 on $pmux $procmux$2134.
+    dead port 9/9 on $pmux $procmux$2134.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:134$ternary$1543.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:134$ternary$1543.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:132$ternary$1537.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:132$ternary$1537.
+    dead port 1/9 on $pmux $procmux$1954.
+    dead port 3/9 on $pmux $procmux$1954.
+    dead port 4/9 on $pmux $procmux$1954.
+    dead port 5/9 on $pmux $procmux$1954.
+    dead port 6/9 on $pmux $procmux$1954.
+    dead port 7/9 on $pmux $procmux$1954.
+    dead port 8/9 on $pmux $procmux$1954.
+    dead port 9/9 on $pmux $procmux$1954.
+    dead port 1/9 on $pmux $procmux$2062.
+    dead port 2/9 on $pmux $procmux$2062.
+    dead port 3/9 on $pmux $procmux$2062.
+    dead port 4/9 on $pmux $procmux$2062.
+    dead port 5/9 on $pmux $procmux$2062.
+    dead port 7/9 on $pmux $procmux$2062.
+    dead port 8/9 on $pmux $procmux$2062.
+    dead port 9/9 on $pmux $procmux$2062.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:134$ternary$1514.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:134$ternary$1514.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:132$ternary$1508.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:132$ternary$1508.
+    dead port 1/9 on $pmux $procmux$2080.
+    dead port 2/9 on $pmux $procmux$2080.
+    dead port 3/9 on $pmux $procmux$2080.
+    dead port 4/9 on $pmux $procmux$2080.
+    dead port 5/9 on $pmux $procmux$2080.
+    dead port 7/9 on $pmux $procmux$2080.
+    dead port 8/9 on $pmux $procmux$2080.
+    dead port 9/9 on $pmux $procmux$2080.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:83$ternary$1495.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:83$ternary$1495.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:83$ternary$1485.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:83$ternary$1485.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:83$ternary$1475.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:83$ternary$1475.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:83$ternary$1465.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:83$ternary$1465.
+    dead port 2/9 on $pmux $procmux$1945.
+    dead port 3/9 on $pmux $procmux$1945.
+    dead port 4/9 on $pmux $procmux$1945.
+    dead port 5/9 on $pmux $procmux$1945.
+    dead port 6/9 on $pmux $procmux$1945.
+    dead port 7/9 on $pmux $procmux$1945.
+    dead port 8/9 on $pmux $procmux$1945.
+    dead port 9/9 on $pmux $procmux$1945.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:83$ternary$1455.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:83$ternary$1455.
+    dead port 1/2 on $mux $procmux$2496.
+    dead port 1/2 on $mux $procmux$2502.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:83$ternary$1445.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:83$ternary$1445.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:83$ternary$1435.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:83$ternary$1435.
+    dead port 1/2 on $mux $rtl/mayo_matrix_engine.sv:83$ternary$1425.
+    dead port 2/2 on $mux $rtl/mayo_matrix_engine.sv:83$ternary$1425.
+    dead port 2/9 on $pmux $procmux$1936.
+    dead port 3/9 on $pmux $procmux$1936.
+    dead port 4/9 on $pmux $procmux$1936.
+    dead port 5/9 on $pmux $procmux$1936.
+    dead port 6/9 on $pmux $procmux$1936.
+    dead port 7/9 on $pmux $procmux$1936.
+    dead port 8/9 on $pmux $procmux$1936.
+    dead port 9/9 on $pmux $procmux$1936.
+    dead port 1/9 on $pmux $procmux$2026.
+    dead port 2/9 on $pmux $procmux$2026.
+    dead port 3/9 on $pmux $procmux$2026.
+    dead port 5/9 on $pmux $procmux$2026.
+    dead port 6/9 on $pmux $procmux$2026.
+    dead port 7/9 on $pmux $procmux$2026.
+    dead port 8/9 on $pmux $procmux$2026.
+    dead port 9/9 on $pmux $procmux$2026.
+Running muxtree optimizer on module \bitslice_encode..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \bitslice_decode..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \gf16_scalar_precompute..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 243 multiplexer ports.
+<suppressed ~290 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mayo_matrix_engine.
+    Consolidated identical input bits for $mux cell $procmux$2511:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$2511_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$2511_Y [0]
+      New connections: $procmux$2511_Y [31:1] = { $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] $procmux$2511_Y [0] }
+    New ctrl vector for $pmux cell $procmux$2301: $procmux$2329_CMP
+    Consolidated identical input bits for $mux cell $procmux$2493:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$2493_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$2493_Y [0]
+      New connections: $procmux$2493_Y [31:1] = { $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] $procmux$2493_Y [0] }
+  Optimizing cells in module \mayo_matrix_engine.
+    Consolidated identical input bits for $mux cell $procmux$2517:
+      Old ports: A=$2$memwr$\oil$rtl/mayo_matrix_engine.sv:31$1368_EN[31:0]$1384, B=0, Y=$procmux$2517_Y
+      New ports: A=$procmux$2493_Y [0], B=1'0, Y=$procmux$2517_Y [0]
+      New connections: $procmux$2517_Y [31:1] = { $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] $procmux$2517_Y [0] }
+  Optimizing cells in module \mayo_matrix_engine.
+  Optimizing cells in module \bitslice_encode.
+  Optimizing cells in module \bitslice_decode.
+  Optimizing cells in module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.
+    Consolidated identical input bits for $mux cell $procmux$2526:
+      Old ports: A=256'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=256'1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, Y=$procmux$2526_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$2526_Y [0]
+      New connections: $procmux$2526_Y [255:1] = { $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] $procmux$2526_Y [0] }
+  Optimizing cells in module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.
+  Optimizing cells in module \gf16_scalar_precompute.
+  Optimizing cells in module $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac.
+Performed a total of 5 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mayo_matrix_engine'.
+Computing hashes of 367 cells of `\mayo_matrix_engine'.
+Finding duplicate cells in `\mayo_matrix_engine'.
+Computing hashes of 358 cells of `\mayo_matrix_engine'.
+Finding duplicate cells in `\mayo_matrix_engine'.
+<suppressed ~27 debug messages>
+Finding identical cells in module `\bitslice_encode'.
+Computing hashes of 0 cells of `\bitslice_encode'.
+Finding duplicate cells in `\bitslice_encode'.
+Finding identical cells in module `\bitslice_decode'.
+Computing hashes of 0 cells of `\bitslice_decode'.
+Finding duplicate cells in `\bitslice_decode'.
+Finding identical cells in module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Computing hashes of 11 cells of `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Finding duplicate cells in `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Finding identical cells in module `\gf16_scalar_precompute'.
+Computing hashes of 3 cells of `\gf16_scalar_precompute'.
+Finding duplicate cells in `\gf16_scalar_precompute'.
+Finding identical cells in module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Computing hashes of 513 cells of `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Finding duplicate cells in `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Removed a total of 9 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$2560 ($dff) from module mayo_matrix_engine (D = $procmux$2268_Y, Q = \pend_second, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2573 ($sdff) from module mayo_matrix_engine (D = \second_term, Q = \pend_second).
+Adding SRST signal on $procdff$2559 ($dff) from module mayo_matrix_engine (D = $procmux$2273_Y, Q = \pend_lane, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:337:slice$2575 ($sdff) from module mayo_matrix_engine (D = \lane_q, Q = \pend_lane).
+Adding SRST signal on $procdff$2558 ($dff) from module mayo_matrix_engine (D = $procmux$2278_Y, Q = \pend_group, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2577 ($sdff) from module mayo_matrix_engine (D = \group_q, Q = \pend_group).
+Adding SRST signal on $procdff$2557 ($dff) from module mayo_matrix_engine (D = $procmux$2283_Y, Q = \pend_i, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2579 ($sdff) from module mayo_matrix_engine (D = \mm2_i, Q = \pend_i).
+Adding SRST signal on $procdff$2556 ($dff) from module mayo_matrix_engine (D = $rtl/mayo_matrix_engine.sv:44$eq$1385_Y, Q = \pending, rval = 1'0).
+Adding SRST signal on $procdff$2555 ($dff) from module mayo_matrix_engine (D = $procmux$2301_Y, Q = \second_term, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2582 ($sdff) from module mayo_matrix_engine (D = 1'0, Q = \second_term).
+Adding SRST signal on $procdff$2547 ($dff) from module mayo_matrix_engine (D = $procmux$2258_Y, Q = \done, rval = 1'0).
+Adding SRST signal on $procdff$2545 ($dff) from module mayo_matrix_engine (D = $procmux$2240_Y, Q = \row_acc[1], rval = 256'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2591 ($sdff) from module mayo_matrix_engine (D = $procmux$2238_Y, Q = \row_acc[1]).
+Adding SRST signal on $procdff$2548 ($dff) from module mayo_matrix_engine (D = $procmux$2462_Y, Q = \state, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$2597 ($sdff) from module mayo_matrix_engine (D = $procmux$2462_Y, Q = \state).
+Adding SRST signal on $procdff$2549 ($dff) from module mayo_matrix_engine (D = $procmux$2451_Y, Q = \row_q, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:337:slice$2617 ($sdff) from module mayo_matrix_engine (D = $procmux$2451_Y, Q = \row_q).
+Adding SRST signal on $procdff$2550 ($dff) from module mayo_matrix_engine (D = $procmux$2422_Y, Q = \expect_col, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:337:slice$2627 ($sdff) from module mayo_matrix_engine (D = $procmux$2422_Y, Q = \expect_col).
+Adding SRST signal on $procdff$2551 ($dff) from module mayo_matrix_engine (D = $procmux$2396_Y, Q = \expect_p2, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2645 ($sdff) from module mayo_matrix_engine (D = $procmux$2396_Y, Q = \expect_p2).
+Adding SRST signal on $procdff$2552 ($dff) from module mayo_matrix_engine (D = $procmux$2373_Y, Q = \lane_q, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:337:slice$2665 ($sdff) from module mayo_matrix_engine (D = $procmux$2373_Y, Q = \lane_q).
+Adding SRST signal on $procdff$2553 ($dff) from module mayo_matrix_engine (D = $procmux$2340_Y, Q = \group_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2681 ($sdff) from module mayo_matrix_engine (D = $procmux$2340_Y, Q = \group_q).
+Adding SRST signal on $procdff$2546 ($dff) from module mayo_matrix_engine (D = $procmux$2252_Y, Q = \row_acc[0], rval = 256'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2697 ($sdff) from module mayo_matrix_engine (D = $procmux$2250_Y, Q = \row_acc[0]).
+Adding SRST signal on $procdff$2554 ($dff) from module mayo_matrix_engine (D = $procmux$2319_Y, Q = \mm2_i, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2703 ($sdff) from module mayo_matrix_engine (D = $procmux$2319_Y, Q = \mm2_i).
+Adding SRST signal on $procdff$2539 ($dff) from module mayo_matrix_engine (D = $procmux$2168_Y, Q = \row_acc[7], rval = 256'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2715 ($sdff) from module mayo_matrix_engine (D = $procmux$2166_Y, Q = \row_acc[7]).
+Adding SRST signal on $procdff$2540 ($dff) from module mayo_matrix_engine (D = $procmux$2180_Y, Q = \row_acc[6], rval = 256'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2721 ($sdff) from module mayo_matrix_engine (D = $procmux$2178_Y, Q = \row_acc[6]).
+Adding SRST signal on $procdff$2541 ($dff) from module mayo_matrix_engine (D = $procmux$2192_Y, Q = \row_acc[5], rval = 256'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2727 ($sdff) from module mayo_matrix_engine (D = $procmux$2190_Y, Q = \row_acc[5]).
+Adding SRST signal on $procdff$2542 ($dff) from module mayo_matrix_engine (D = $procmux$2204_Y, Q = \row_acc[4], rval = 256'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2733 ($sdff) from module mayo_matrix_engine (D = $procmux$2202_Y, Q = \row_acc[4]).
+Adding SRST signal on $procdff$2543 ($dff) from module mayo_matrix_engine (D = $procmux$2216_Y, Q = \row_acc[3], rval = 256'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2739 ($sdff) from module mayo_matrix_engine (D = $procmux$2214_Y, Q = \row_acc[3]).
+Adding SRST signal on $procdff$2544 ($dff) from module mayo_matrix_engine (D = $procmux$2228_Y, Q = \row_acc[2], rval = 256'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2745 ($sdff) from module mayo_matrix_engine (D = $procmux$2226_Y, Q = \row_acc[2]).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$2583 ($sdffe) from module mayo_matrix_engine.
+Adding SRST signal on $procdff$2566 ($dff) from module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000 (D = $procmux$2534_Y, Q = \rd_data, rval = 256'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2752 ($sdff) from module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000 (D = $rtl/accumulator_bank.sv:18$memrd$772$\mem_DATA, Q = \rd_data).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mayo_matrix_engine..
+Finding unused cells or wires in module \bitslice_encode..
+Finding unused cells or wires in module \bitslice_decode..
+Finding unused cells or wires in module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000..
+Finding unused cells or wires in module \gf16_scalar_precompute..
+Finding unused cells or wires in module $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac..
+Removed 124 unused cells and 1130 unused wires.
+<suppressed ~142 debug messages>
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mayo_matrix_engine.
+<suppressed ~5 debug messages>
+Optimizing module bitslice_encode.
+Optimizing module bitslice_decode.
+Optimizing module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.
+Optimizing module gf16_scalar_precompute.
+Optimizing module $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac.
+
+6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mayo_matrix_engine..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \bitslice_encode..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \bitslice_decode..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \gf16_scalar_precompute..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~186 debug messages>
+
+6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mayo_matrix_engine.
+  Optimizing cells in module \bitslice_encode.
+  Optimizing cells in module \bitslice_decode.
+  Optimizing cells in module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.
+  Optimizing cells in module \gf16_scalar_precompute.
+  Optimizing cells in module $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac.
+Performed a total of 0 changes.
+
+6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mayo_matrix_engine'.
+Computing hashes of 305 cells of `\mayo_matrix_engine'.
+Finding duplicate cells in `\mayo_matrix_engine'.
+Computing hashes of 290 cells of `\mayo_matrix_engine'.
+Finding duplicate cells in `\mayo_matrix_engine'.
+<suppressed ~45 debug messages>
+Finding identical cells in module `\bitslice_encode'.
+Computing hashes of 0 cells of `\bitslice_encode'.
+Finding duplicate cells in `\bitslice_encode'.
+Finding identical cells in module `\bitslice_decode'.
+Computing hashes of 0 cells of `\bitslice_decode'.
+Finding duplicate cells in `\bitslice_decode'.
+Finding identical cells in module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Computing hashes of 6 cells of `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Finding duplicate cells in `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Finding identical cells in module `\gf16_scalar_precompute'.
+Computing hashes of 3 cells of `\gf16_scalar_precompute'.
+Finding duplicate cells in `\gf16_scalar_precompute'.
+Finding identical cells in module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Computing hashes of 513 cells of `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Finding duplicate cells in `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Removed a total of 15 cells.
+
+6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mayo_matrix_engine..
+Finding unused cells or wires in module \bitslice_encode..
+Finding unused cells or wires in module \bitslice_decode..
+Finding unused cells or wires in module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000..
+Finding unused cells or wires in module \gf16_scalar_precompute..
+Finding unused cells or wires in module $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac..
+Removed 0 unused cells and 15 unused wires.
+<suppressed ~1 debug messages>
+
+6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mayo_matrix_engine.
+Optimizing module bitslice_encode.
+Optimizing module bitslice_decode.
+Optimizing module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.
+Optimizing module gf16_scalar_precompute.
+Optimizing module $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac.
+
+6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mayo_matrix_engine..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \bitslice_encode..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \bitslice_decode..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \gf16_scalar_precompute..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~190 debug messages>
+
+6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mayo_matrix_engine.
+  Optimizing cells in module \bitslice_encode.
+  Optimizing cells in module \bitslice_decode.
+  Optimizing cells in module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.
+  Optimizing cells in module \gf16_scalar_precompute.
+  Optimizing cells in module $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac.
+Performed a total of 0 changes.
+
+6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mayo_matrix_engine'.
+Computing hashes of 290 cells of `\mayo_matrix_engine'.
+Finding duplicate cells in `\mayo_matrix_engine'.
+Finding identical cells in module `\bitslice_encode'.
+Computing hashes of 0 cells of `\bitslice_encode'.
+Finding duplicate cells in `\bitslice_encode'.
+Finding identical cells in module `\bitslice_decode'.
+Computing hashes of 0 cells of `\bitslice_decode'.
+Finding duplicate cells in `\bitslice_decode'.
+Finding identical cells in module `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Computing hashes of 6 cells of `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Finding duplicate cells in `$paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000'.
+Finding identical cells in module `\gf16_scalar_precompute'.
+Computing hashes of 3 cells of `\gf16_scalar_precompute'.
+Finding duplicate cells in `\gf16_scalar_precompute'.
+Finding identical cells in module `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Computing hashes of 513 cells of `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Finding duplicate cells in `$paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac'.
+Removed a total of 0 cells.
+
+6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mayo_matrix_engine..
+Finding unused cells or wires in module \bitslice_encode..
+Finding unused cells or wires in module \bitslice_decode..
+Finding unused cells or wires in module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000..
+Finding unused cells or wires in module \gf16_scalar_precompute..
+Finding unused cells or wires in module $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac..
+
+6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mayo_matrix_engine.
+Optimizing module bitslice_encode.
+Optimizing module bitslice_decode.
+Optimizing module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000.
+Optimizing module gf16_scalar_precompute.
+Optimizing module $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac.
+
+6.23. Finished fast OPT passes. (There is nothing left to do.)
+
+7. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8. Executing CHECK pass (checking for obvious problems).
+Checking module mayo_matrix_engine...
+Checking module bitslice_encode...
+Checking module bitslice_decode...
+Checking module $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000...
+Checking module gf16_scalar_precompute...
+Checking module $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac...
+Found and reported 0 problems.
+
+9. Printing statistics.
+
+=== mayo_matrix_engine ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      411 wires
+    27474 wire bits
+      207 public wires
+    18000 public wire bits
+       19 ports
+      586 port bits
+      270 cells
+        4   $add
+       42   $eq
+       22   $logic_and
+        4   $logic_not
+       22   $logic_or
+        2   $lt
+        1   $mem_v2
+      102   $mux
+       19   $ne
+        1   $not
+        7   $pmux
+       13   $reduce_and
+        4   $reduce_bool
+        1   $reduce_or
+        2   $sdff
+       14   $sdffe
+        1   $shiftx
+        9   $xor
+       18 submodules
+        8   $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac
+        8   $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000
+        1   bitslice_decode
+        1   bitslice_encode
+
+=== bitslice_encode ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        2 wires
+      512 wire bits
+        2 public wires
+      512 public wire bits
+        2 ports
+      512 port bits
+
+=== bitslice_decode ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        2 wires
+      512 wire bits
+        2 public wires
+      512 public wire bits
+        2 ports
+      512 port bits
+
+=== $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       12 wires
+     1322 wire bits
+        8 public wires
+      522 public wire bits
+        8 ports
+      522 port bits
+        5 cells
+        1   $mem_v2
+        3   $mux
+        1   $sdffe
+
+=== gf16_scalar_precompute ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+       32 wire bits
+        5 public wires
+       32 public wire bits
+        2 ports
+       20 port bits
+        3 cells
+        3   $xor
+
+=== $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      581 wires
+     3092 wire bits
+      133 public wires
+     1300 public wire bits
+        4 ports
+      772 port bits
+      512 cells
+      256   $and
+      256   $xor
+        1 submodules
+        1   gf16_scalar_precompute
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     4430 mayo_matrix_engine
+      512 $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac
+        3   gf16_scalar_precompute
+        5 $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000
+
+        +----------Count including submodules.
+        | 
+     5199 wires
+    64066 wire bits
+     1379 public wires
+    33856 public wire bits
+      135 ports
+    12122 port bits
+        - memories
+        - memory bits
+        - processes
+     4430 cells
+        4   $add
+     2048   $and
+       42   $eq
+       22   $logic_and
+        4   $logic_not
+       22   $logic_or
+        2   $lt
+        9   $mem_v2
+      126   $mux
+       19   $ne
+        1   $not
+        7   $pmux
+       13   $reduce_and
+        4   $reduce_bool
+        1   $reduce_or
+        2   $sdff
+       22   $sdffe
+        1   $shiftx
+     2081   $xor
+       18 submodules
+        8   $paramod$e57153c7e662f7224dd63b12d732dbb9dedd872e\gf16_vector_mac
+        8   $paramod\accumulator_bank\DEPTH=s32'00000000000000000000000000001000
+        1   bitslice_decode
+        1   bitslice_encode
+
+Warnings: 2 unique messages, 3 total
+End of script. Logfile hash: 0c6af83e5e, time: 1.81s, user: 1.82s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 31% 4x read_verilog (0 sec), 13% 5x opt_expr (0 sec), ...

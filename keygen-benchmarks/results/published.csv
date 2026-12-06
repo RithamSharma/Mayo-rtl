@@ -1,0 +1,63 @@
+source,revision,platform,backend,parameter,keygen_cycles,latency_us,throughput_keys_per_s,luts,ffs,dsp,bram36,asic_area_mm2,scope,url
+Hirner CCS2024,R1,Kintex7 100 MHz,area,1,29330,293.3,,94000,32000,2,45.5,,full core,https://doi.org/10.1145/3658644.3690258
+Hirner CCS2024,R1,Kintex7 100 MHz,speed,1,5799,57.99,,112000,38000,2,45.5,,full core,https://doi.org/10.1145/3658644.3690258
+Hirner CCS2024,R1,Kintex7 100 MHz,area,3,65660,656.6,,147000,52000,2,96,,full core,https://doi.org/10.1145/3658644.3690258
+Hirner CCS2024,R1,Kintex7 100 MHz,speed,3,11730,117.3,,169000,60000,2,96,,full core,https://doi.org/10.1145/3658644.3690258
+Hirner CCS2024,R1,Kintex7 100 MHz,area,5,118027,1180.27,,215000,73000,2,194.5,,full core,https://doi.org/10.1145/3658644.3690258
+Hirner CCS2024,R1,Kintex7 100 MHz,speed,5,19897,198.97,,246000,83000,2,194.5,,full core,https://doi.org/10.1145/3658644.3690258
+Hirner CCS2024,R1,Artix7 75 MHz,area,1,29330,391.067,,92000,33000,2,45.5,,full core,https://doi.org/10.1145/3658644.3690258
+Hirner CCS2024,R1,Artix7 75 MHz,speed,1,5799,77.32,,106000,38000,2,45.5,,full core,https://doi.org/10.1145/3658644.3690258
+Hirner CCS2024,R1,28nm ASIC 1500 MHz,area,1,29330,19.553,,,,,,1.02,full core,https://doi.org/10.1145/3658644.3690258
+Hirner CCS2024,R1,28nm ASIC 1500 MHz,speed,1,5799,3.866,,,,,,1.24,full core,https://doi.org/10.1145/3658644.3690258
+Hirner CCS2024,R1,28nm ASIC 1500 MHz,area,3,65660,43.773,,,,,,1.71,full core,https://doi.org/10.1145/3658644.3690258
+Hirner CCS2024,R1,28nm ASIC 1500 MHz,speed,3,11730,7.82,,,,,,1.97,full core,https://doi.org/10.1145/3658644.3690258
+Hirner CCS2024,R1,28nm ASIC 1500 MHz,area,5,118027,78.685,,,,,,3.09,full core,https://doi.org/10.1145/3658644.3690258
+Hirner CCS2024,R1,28nm ASIC 1500 MHz,speed,5,19897,13.265,,,,,,3.45,full core,https://doi.org/10.1145/3658644.3690258
+HaMAYO 2023,pre-R1 q31,Zynq Z7020 100 MHz,hardware,legacy,996000,9960,,21000,13005,11,,,KeyGen and Sign (BR unit not normalized),https://eprint.iacr.org/2023/1135
+Official MAYO R3,R3,Xeon Gold 6338 Ice Lake,GFNI AVX512,1,66210,33.105,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon Gold 6338 Ice Lake,GFNI AVX512,2,53874,26.937,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon Gold 6338 Ice Lake,GFNI AVX512,3,149334,74.667,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon Gold 6338 Ice Lake,GFNI AVX512,5,325646,162.823,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon Gold 6338 Ice Lake,AVX2,1,87002,43.501,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon Gold 6338 Ice Lake,AVX2,2,72552,36.276,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon Gold 6338 Ice Lake,AVX2,3,197720,98.86,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon Gold 6338 Ice Lake,AVX2,5,571546,285.773,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon Gold 6338 Ice Lake,optimized C,1,890892,445.446,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon Gold 6338 Ice Lake,optimized C,2,1599408,799.704,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon Gold 6338 Ice Lake,optimized C,3,3424220,1712.11,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon Gold 6338 Ice Lake,optimized C,5,6943014,3471.507,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon E3-1225 v3 Haswell,AVX2,1,190996,59.686,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon E3-1225 v3 Haswell,AVX2,2,152835,47.761,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon E3-1225 v3 Haswell,AVX2,3,451465,141.083,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon E3-1225 v3 Haswell,AVX2,5,1137678,355.524,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon E3-1225 v3 Haswell,optimized C,1,944171,295.053,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon E3-1225 v3 Haswell,optimized C,2,977728,305.54,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon E3-1225 v3 Haswell,optimized C,3,2754470,860.772,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Xeon E3-1225 v3 Haswell,optimized C,5,8485033,2651.573,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Core i7-6700T Skylake,AVX2,1,149119,53.257,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Core i7-6700T Skylake,AVX2,2,123843,44.23,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Core i7-6700T Skylake,AVX2,3,361791,129.211,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Core i7-6700T Skylake,AVX2,5,890231,317.94,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Core i7-6700T Skylake,optimized C,1,839914,299.969,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Core i7-6700T Skylake,optimized C,2,765983,273.565,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Core i7-6700T Skylake,optimized C,3,2478116,885.041,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+Official MAYO R3,R3,Core i7-6700T Skylake,optimized C,5,6595713,2355.612,,,,,,,single KeyGen median,https://pqmayo.org/params-times/
+MAYO-M4,R3,NUCLEO-L4R5ZI,Cortex-M4,1,9631297,,,,,,,,single KeyGen average,https://github.com/PQCMayo/MAYO-M4
+MAYO-M4,R3,NUCLEO-L4R5ZI,Cortex-M4,2,8898780,,,,,,,,single KeyGen average,https://github.com/PQCMayo/MAYO-M4
+MAYO-M4,R3,NUCLEO-L4R5ZI,Cortex-M4,3,27169341,,,,,,,,single KeyGen average,https://github.com/PQCMayo/MAYO-M4
+High-Throughput MAYO CHES2026,R2,RTX4090,cuMAYO,1,,1342,680383,,,,,,batch throughput and separate single latency,https://doi.org/10.46586/tches.v2026.i4.496-521
+High-Throughput MAYO CHES2026,R2,RTX4090,cuMAYO,2,,808,717689,,,,,,batch throughput and separate single latency,https://doi.org/10.46586/tches.v2026.i4.496-521
+High-Throughput MAYO CHES2026,R2,RTX4090,cuMAYO,3,,2799,278565,,,,,,batch throughput and separate single latency,https://doi.org/10.46586/tches.v2026.i4.496-521
+High-Throughput MAYO CHES2026,R2,RTX4090,cuMAYO,5,,7379,93109,,,,,,batch throughput and separate single latency,https://doi.org/10.46586/tches.v2026.i4.496-521
+High-Throughput MAYO CHES2026,R2,A100,cuMAYO,1,,2172,308238,,,,,,batch throughput and separate single latency,https://doi.org/10.46586/tches.v2026.i4.496-521
+High-Throughput MAYO CHES2026,R2,A100,cuMAYO,2,,1572,313584,,,,,,batch throughput and separate single latency,https://doi.org/10.46586/tches.v2026.i4.496-521
+High-Throughput MAYO CHES2026,R2,A100,cuMAYO,3,,4961,140139,,,,,,batch throughput and separate single latency,https://doi.org/10.46586/tches.v2026.i4.496-521
+High-Throughput MAYO CHES2026,R2,A100,cuMAYO,5,,13653,43908,,,,,,batch throughput and separate single latency,https://doi.org/10.46586/tches.v2026.i4.496-521
+High-Throughput MAYO CHES2026,R2,RTX3090,cuMAYO,1,,1832,293790,,,,,,batch throughput and separate single latency,https://doi.org/10.46586/tches.v2026.i4.496-521
+High-Throughput MAYO CHES2026,R2,RTX3090,cuMAYO,2,,1116,303904,,,,,,batch throughput and separate single latency,https://doi.org/10.46586/tches.v2026.i4.496-521
+High-Throughput MAYO CHES2026,R2,RTX3090,cuMAYO,3,,3994,126513,,,,,,batch throughput and separate single latency,https://doi.org/10.46586/tches.v2026.i4.496-521
+High-Throughput MAYO CHES2026,R2,RTX3090,cuMAYO,5,,11126,43328,,,,,,batch throughput and separate single latency,https://doi.org/10.46586/tches.v2026.i4.496-521
+Nibbling MAYO 2024,R1,Xeon Gold 6330,AVX2,1,44000,,,,,,,,Table 2 approximate CPU cycles,https://csrc.nist.gov/csrc/media/Events/2024/fifth-pqc-standardization-conference/documents/papers/nibbling-mayo.pdf
+Nibbling MAYO 2024,R1,Xeon Gold 6330,AVX2,2,86000,,,,,,,,Table 2 approximate CPU cycles,https://csrc.nist.gov/csrc/media/Events/2024/fifth-pqc-standardization-conference/documents/papers/nibbling-mayo.pdf
+Nibbling MAYO 2024,R1,Xeon Gold 6330,AVX2,3,169000,,,,,,,,Table 2 approximate CPU cycles,https://csrc.nist.gov/csrc/media/Events/2024/fifth-pqc-standardization-conference/documents/papers/nibbling-mayo.pdf
+Nibbling MAYO 2024,R1,Xeon Gold 6330,AVX2,5,370000,,,,,,,,Table 2 approximate CPU cycles,https://csrc.nist.gov/csrc/media/Events/2024/fifth-pqc-standardization-conference/documents/papers/nibbling-mayo.pdf

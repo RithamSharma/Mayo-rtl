@@ -1,0 +1,146 @@
+%Warning-WIDTHTRUNC: shake256.sv:116:33: Operator ASSIGN expects 5 bits on the Assign RHS, but Assign RHS's ADD generates 32 bits.
+                                       : ... note: In instance 'mayo_keygen.secret_expander.hash'
+  116 |                     destination = y + 5 * ((2*x + 3*y) % 5);
+      |                                 ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=0.000
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: shake256.sv:186:40: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'rate_index' generates 8 bits.
+                                        : ... note: In instance 'mayo_keygen.secret_expander.hash'
+  186 |                         if (rate_index == RATE_BYTES - 1) begin
+      |                                        ^~
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=0.000
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: shake256.sv:195:40: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'rate_index' generates 8 bits.
+                                        : ... note: In instance 'mayo_keygen.secret_expander.hash'
+  195 |                         if (rate_index == RATE_BYTES - 1) begin
+      |                                        ^~
+%Warning-WIDTHEXPAND: shake256.sv:235:44: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'rate_index' generates 8 bits.
+                                        : ... note: In instance 'mayo_keygen.secret_expander.hash'
+  235 |                             if (rate_index == RATE_BYTES - 1) begin
+      |                                            ^~
+%Warning-WIDTHEXPAND: mayo_p3_engine.sv:88:37: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'clear_index' generates 10 bits.
+                                             : ... note: In instance 'mayo_keygen.p3_engine'
+   88 |                     if (clear_index < FULL_VECTORS) begin
+      |                                     ^
+%Warning-WIDTHEXPAND: mayo_p3_engine.sv:200:37: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'clear_index' generates 10 bits.
+                                              : ... note: In instance 'mayo_keygen.p3_engine'
+  200 |                     if (clear_index == LINEAR_VECTORS - 1) begin
+      |                                     ^~
+%Warning-WIDTHEXPAND: mayo_p3_engine.sv:228:40: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'p1_col' generates 7 bits.
+                                              : ... note: In instance 'mayo_keygen.p3_engine'
+  228 |                             if (p1_col == MAYO_V - 1) begin
+      |                                        ^~
+%Warning-WIDTHEXPAND: mayo_p3_engine.sv:223:36: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'p1_row' generates 7 bits.
+                                              : ... note: In instance 'mayo_keygen.p3_engine'
+  223 |                         if (p1_row == MAYO_V - 1 && p1_col == MAYO_V - 1) begin
+      |                                    ^~
+%Warning-WIDTHEXPAND: mayo_p3_engine.sv:223:60: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'p1_col' generates 7 bits.
+                                              : ... note: In instance 'mayo_keygen.p3_engine'
+  223 |                         if (p1_row == MAYO_V - 1 && p1_col == MAYO_V - 1) begin
+      |                                                            ^~
+%Warning-WIDTHEXPAND: mayo_p3_engine.sv:222:33: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'oil_col' generates 4 bits.
+                                              : ... note: In instance 'mayo_keygen.p3_engine'
+  222 |                     if (oil_col == MAYO_O - 1) begin
+      |                                 ^~
+%Warning-WIDTHEXPAND: mayo_p3_engine.sv:256:45: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'p2_col' generates 4 bits.
+                                              : ... note: In instance 'mayo_keygen.p3_engine'
+  256 |                         end else if (p2_col == MAYO_O - 1) begin
+      |                                             ^~
+%Warning-WIDTHEXPAND: mayo_p3_engine.sv:251:36: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'p2_row' generates 7 bits.
+                                              : ... note: In instance 'mayo_keygen.p3_engine'
+  251 |                         if (p2_row == MAYO_V - 1 && p2_col == MAYO_O - 1) begin
+      |                                    ^~
+%Warning-WIDTHEXPAND: mayo_p3_engine.sv:251:60: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'p2_col' generates 4 bits.
+                                              : ... note: In instance 'mayo_keygen.p3_engine'
+  251 |                         if (p2_row == MAYO_V - 1 && p2_col == MAYO_O - 1) begin
+      |                                                            ^~
+%Warning-WIDTHEXPAND: mayo_p3_engine.sv:271:44: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'source_row' generates 7 bits.
+                                              : ... note: In instance 'mayo_keygen.p3_engine'
+  271 |                             if (source_row == MAYO_V - 1) begin
+      |                                            ^~
+%Warning-WIDTHEXPAND: mayo_p3_engine.sv:269:38: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'full_row' generates 4 bits.
+                                              : ... note: In instance 'mayo_keygen.p3_engine'
+  269 |                         if (full_row == MAYO_O - 1) begin
+      |                                      ^~
+%Warning-WIDTHEXPAND: mayo_p3_engine.sv:267:34: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'full_col' generates 4 bits.
+                                              : ... note: In instance 'mayo_keygen.p3_engine'
+  267 |                     if (full_col == MAYO_O - 1) begin
+      |                                  ^~
+%Warning-WIDTHEXPAND: mayo_p3_engine.sv:305:44: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'output_col' generates 4 bits.
+                                              : ... note: In instance 'mayo_keygen.p3_engine'
+  305 |                             if (output_col == MAYO_O - 1) begin
+      |                                            ^~
+%Warning-WIDTHEXPAND: mayo_p3_engine.sv:300:40: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'output_row' generates 4 bits.
+                                              : ... note: In instance 'mayo_keygen.p3_engine'
+  300 |                         if (output_row == MAYO_O - 1 && output_col == MAYO_O - 1) begin
+      |                                        ^~
+%Warning-WIDTHEXPAND: mayo_p3_engine.sv:300:68: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'output_col' generates 4 bits.
+                                              : ... note: In instance 'mayo_keygen.p3_engine'
+  300 |                         if (output_row == MAYO_O - 1 && output_col == MAYO_O - 1) begin
+      |                                                                    ^~
+%Warning-WIDTHEXPAND: mayo_secret_expander.sv:67:38: Operator SUB expects 32 bits on the LHS, but LHS's VARREF 'expansion_index' generates 9 bits.
+                                                   : ... note: In instance 'mayo_keygen.secret_expander'
+   67 |             oil_bytes[expansion_index-MAYO_PK_SEED_BYTES] <= shake_output_data;
+      |                                      ^
+%Warning-WIDTHEXPAND: mayo_secret_expander.sv:65:32: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'expansion_index' generates 9 bits.
+                                                   : ... note: In instance 'mayo_keygen.secret_expander'
+   65 |             && expansion_index >= MAYO_PK_SEED_BYTES
+      |                                ^~
+%Warning-WIDTHEXPAND: mayo_secret_expander.sv:66:32: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'expansion_index' generates 9 bits.
+                                                   : ... note: In instance 'mayo_keygen.secret_expander'
+   66 |             && expansion_index < EXPANSION_BYTES)
+      |                                ^
+%Warning-WIDTHEXPAND: mayo_secret_expander.sv:109:42: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'secret_index' generates 5 bits.
+                                                    : ... note: In instance 'mayo_keygen.secret_expander'
+  109 |                         if (secret_index == MAYO_CSK_BYTES - 1) begin
+      |                                          ^~
+%Warning-WIDTHEXPAND: mayo_secret_expander.sv:122:45: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'expansion_index' generates 9 bits.
+                                                    : ... note: In instance 'mayo_keygen.secret_expander'
+  122 |                         if (expansion_index < MAYO_PK_SEED_BYTES) begin
+      |                                             ^
+%Warning-WIDTHEXPAND: mayo_secret_expander.sv:135:39: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'oil_index' generates 10 bits.
+                                                    : ... note: In instance 'mayo_keygen.secret_expander'
+  135 |                         if (oil_index == MAYO_V*MAYO_O - 1) begin
+      |                                       ^~
+%Warning-WIDTHEXPAND: mayo_keygen.sv:68:26: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'p3_byte_index' generates 5 bits.
+                                          : ... note: In instance 'mayo_keygen'
+   68 |         && p3_byte_index == MAYO_M_BYTES - 1;
+      |                          ^~
+%Warning-WIDTHEXPAND: mayo_keygen.sv:134:46: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'secret_key_index' generates 5 bits.
+                                           : ... note: In instance 'mayo_keygen'
+  134 |                         if (secret_key_index == MAYO_CSK_BYTES - 1) begin
+      |                                              ^~
+%Warning-WIDTHEXPAND: mayo_keygen.sv:147:45: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'seed_byte_index' generates 4 bits.
+                                           : ... note: In instance 'mayo_keygen'
+  147 |                         if (seed_byte_index == MAYO_PK_SEED_BYTES - 1) begin
+      |                                             ^~
+%Warning-WIDTHEXPAND: mayo_keygen.sv:161:49: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'p3_vector_index' generates 7 bits.
+                                           : ... note: In instance 'mayo_keygen'
+  161 |                             if (p3_vector_index == MAYO_P3_VECTORS - 1) begin
+      |                                                 ^~
+%Warning-WIDTHEXPAND: mayo_keygen.sv:159:43: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'p3_byte_index' generates 5 bits.
+                                           : ... note: In instance 'mayo_keygen'
+  159 |                         if (p3_byte_index == MAYO_M_BYTES - 1) begin
+      |                                           ^~
+- V e r i l a t i o n   R e p o r t:  rev vUNKNOWN-built20260516-4e853d8
+- Verilator: Built from 0.298 MB sources in 9 modules, into 23.364 MB in 24 C++ files needing 0.014 MB
+- Verilator: Walltime 6.838 s (elab=0.005, cvt=6.575, bld=0.000); cpu 7.062 s on 4 threads; allocated 858.348 MB
+make: Entering directory '/workspace/scratch/327a2b1dbccf/mayo-r3-ram-fix/obj_dir'
+c++  -I.  -MMD -I/tmp/mayo-benchtls/verilator/include -I/tmp/mayo-benchtls/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -Os  -c -o keygen_bench.o ../keygen_bench.cpp
+c++ -Os  -I.  -MMD -I/tmp/mayo-benchtls/verilator/include -I/tmp/mayo-benchtls/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -c -o verilated.o /tmp/mayo-benchtls/verilator/include/verilated.cpp
+c++ -Os  -I.  -MMD -I/tmp/mayo-benchtls/verilator/include -I/tmp/mayo-benchtls/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -c -o verilated_threads.o /tmp/mayo-benchtls/verilator/include/verilated_threads.cpp
+c++ -Os  -I.  -MMD -I/tmp/mayo-benchtls/verilator/include -I/tmp/mayo-benchtls/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -x c++-header Vmayo_keygen__pch.h -o Vmayo_keygen__pch.h.fast.gch
+c++   -I.  -MMD -I/tmp/mayo-benchtls/verilator/include -I/tmp/mayo-benchtls/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -x c++-header Vmayo_keygen__pch.h -o Vmayo_keygen__pch.h.slow.gch
+c++ -Os  -I.  -MMD -I/tmp/mayo-benchtls/verilator/include -I/tmp/mayo-benchtls/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -include Vmayo_keygen__pch.h.fast -c Vmayo_keygen_vm_classes_0.cpp
+c++ -Os  -I.  -MMD -I/tmp/mayo-benchtls/verilator/include -I/tmp/mayo-benchtls/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -include Vmayo_keygen__pch.h.fast -c Vmayo_keygen_vm_classes_1.cpp
+c++ -Os  -I.  -MMD -I/tmp/mayo-benchtls/verilator/include -I/tmp/mayo-benchtls/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -include Vmayo_keygen__pch.h.fast -c Vmayo_keygen_vm_classes_2.cpp
+c++ -Os  -I.  -MMD -I/tmp/mayo-benchtls/verilator/include -I/tmp/mayo-benchtls/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -include Vmayo_keygen__pch.h.fast -c Vmayo_keygen_vm_classes_3.cpp
+c++   -I.  -MMD -I/tmp/mayo-benchtls/verilator/include -I/tmp/mayo-benchtls/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -include Vmayo_keygen__pch.h.slow -c Vmayo_keygen__ConstPool__0__Slow.cpp
+c++   -I.  -MMD -I/tmp/mayo-benchtls/verilator/include -I/tmp/mayo-benchtls/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -include Vmayo_keygen__pch.h.slow -c Vmayo_keygen___024root__Slow.cpp
+c++   -I.  -MMD -I/tmp/mayo-benchtls/verilator/include -I/tmp/mayo-benchtls/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -include Vmayo_keygen__pch.h.slow -c Vmayo_keygen___024root__0__Slow.cpp
+c++   -I.  -MMD -I/tmp/mayo-benchtls/verilator/include -I/tmp/mayo-benchtls/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -include Vmayo_keygen__pch.h.slow -c Vmayo_keygen___024root__1__Slow.cpp
+c++   -I.  -MMD -I/tmp/mayo-benchtls/verilator/include -I/tmp/mayo-benchtls/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -include Vmayo_keygen__pch.h.slow -c Vmayo_keygen___024root__2__Slow.cpp
+c++   -I.  -MMD -I/tmp/mayo-benchtls/verilator/include -I/tmp/mayo-benchtls/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -include Vmayo_keygen__pch.h.slow -c Vmayo_keygen__Syms__Slow.cpp
+c++    keygen_bench.o verilated.o verilated_threads.o Vmayo_keygen__ALL.a       -o Vmayo_keygen
+rm Vmayo_keygen__ALL.verilator_deplist.tmp
+make: Leaving directory '/workspace/scratch/327a2b1dbccf/mayo-r3-ram-fix/obj_dir'

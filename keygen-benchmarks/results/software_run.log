@@ -1,0 +1,79 @@
+BUILD r3 ref_noaes
+DONE r3 ref_noaes MAYO-1
+DONE r3 ref_noaes MAYO-2
+DONE r3 ref_noaes MAYO-3
+DONE r3 ref_noaes MAYO-5
+BUILD r3 opt_noaes
+BUILD r3 opt_aes
+BUILD r3 avx2_aes
+BUILD r3 gfni_aes
+BUILD r3 ref_noaes
+BUILD r3 opt_noaes
+DONE r3 opt_noaes MAYO-1
+DONE r3 opt_noaes MAYO-2
+DONE r3 opt_noaes MAYO-3
+DONE r3 opt_noaes MAYO-5
+BUILD r3 opt_aes
+DONE r3 opt_aes MAYO-1
+DONE r3 opt_aes MAYO-2
+DONE r3 opt_aes MAYO-3
+DONE r3 opt_aes MAYO-5
+BUILD r3 avx2_aes
+DONE r3 avx2_aes MAYO-1
+DONE r3 avx2_aes MAYO-2
+DONE r3 avx2_aes MAYO-3
+DONE r3 avx2_aes MAYO-5
+BUILD r3 gfni_aes
+DONE r3 gfni_aes MAYO-1
+DONE r3 gfni_aes MAYO-2
+DONE r3 gfni_aes MAYO-3
+DONE r3 gfni_aes MAYO-5
+BUILD r1 ref_noaes
+BUILD r1 opt_noaes
+BUILD r1 ref_noaes
+DONE r1 ref_noaes MAYO-1
+DONE r1 ref_noaes MAYO-2
+DONE r1 ref_noaes MAYO-3
+DONE r1 ref_noaes MAYO-5
+BUILD r1 opt_noaes
+DONE r1 opt_noaes MAYO-1
+DONE r1 opt_noaes MAYO-2
+DONE r1 opt_noaes MAYO-3
+DONE r1 opt_noaes MAYO-5
+BUILD r1 opt_aes
+BUILD r1 ref_noaes
+BUILD r1 opt_noaes
+DONE r1 opt_noaes MAYO-1
+DONE r1 opt_noaes MAYO-2
+DONE r1 opt_noaes MAYO-3
+DONE r1 opt_noaes MAYO-5
+BUILD r1 opt_aes
+DONE r1 opt_aes MAYO-1
+DONE r1 opt_aes MAYO-2
+DONE r1 opt_aes MAYO-3
+DONE r1 opt_aes MAYO-5
+BUILD r1 avx2_aes
+DONE r1 avx2_aes MAYO-1
+DONE r1 avx2_aes MAYO-2
+DONE r1 avx2_aes MAYO-3
+DONE r1 avx2_aes MAYO-5
+BUILD r2 ref_noaes
+DONE r2 ref_noaes MAYO-1
+DONE r2 ref_noaes MAYO-2
+DONE r2 ref_noaes MAYO-3
+DONE r2 ref_noaes MAYO-5
+BUILD r2 opt_noaes
+DONE r2 opt_noaes MAYO-1
+DONE r2 opt_noaes MAYO-2
+DONE r2 opt_noaes MAYO-3
+DONE r2 opt_noaes MAYO-5
+BUILD r2 opt_aes
+DONE r2 opt_aes MAYO-1
+DONE r2 opt_aes MAYO-2
+DONE r2 opt_aes MAYO-3
+DONE r2 opt_aes MAYO-5
+BUILD r2 avx2_aes
+DONE r2 avx2_aes MAYO-1
+DONE r2 avx2_aes MAYO-2
+DONE r2 avx2_aes MAYO-3
+DONE r2 avx2_aes MAYO-5

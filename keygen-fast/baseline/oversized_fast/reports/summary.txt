@@ -1,0 +1,22 @@
+FINAL PROJECT SUMMARY — Historical Round-1 MAYO1 CompactKeyGen, seed-injected
+Default RTL: 4093 cycles to final accepted byte, 4151 including post-scrub.
+Single-pipeline prefetch alternative: 5740 / 5798 cycles.
+Both: 108 byte-exact official/differential fixtures, 16 backpressure cases,
+8 reset-abort points with successful subsequent transactions.
+22 architecture configurations: all tested geometry/knobs passed (not Cartesian).
+Matrix RTL: 8 corner-case matrices in each of two geometry/accumulation modes;
+all 58 B rows and 36 P3 words checked explicitly. Software schedule oracle
+checks every canonical AES counter byte and final key for 108 fixtures.
+Baseline source and prior routed reports preserved.
+Baseline: 102466 cycles, 11859 LUT, 9520 FF, 5 BRAM36 equivalents, 0 DSP,
+100 MHz constraint with +1.277 ns WNS (user's prior routed reports).
+Paper: 5799 cycles, ~112000 LUT, ~38000 FF, 45.5 BRAM36 eq, 2 DSP,
+100 MHz; resource figures are for the complete accelerator, not KeyGen alone.
+Default cycle reduction: 29.42% against paper, 25.03x vs baseline.
+At 100 MHz *if timing closes*: 40.93 us to keys, 24,091 keys/s incl scrub.
+New core: no Vivado/XSim/board available here. No FPGA area, power, timing
+or physical performance measured. Generic elaboration/check passed.
+YoWASP XC7 mapping with ROM hint failed, then with hint removed after
+elaboration reached ABC9 but reached the 180-second timeout (exit 124).
+All hardware utilization fields in benchmarks/measured.csv deliberately blank.
+See docs/correctness.md and architecture.md for detailed limitations.

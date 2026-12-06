@@ -1,0 +1,6 @@
+revision,scope,tool,status,logic_lut_or_primitive_count,total_slice_luts,flops,ram32m,ram64m,ramb18,ramb36,dsp,cycles_to_final_byte,cycles_including_scrub
+previous_fast,full_core,Vivado_2026.1,synthesized_placement_failed,221735,223375,13274,,,0,0,0,4093,4151
+previous_fast,matrix,Vivado_2026.1,synthesized_placement_failed,201265,202729,4299,,,0,0,0,,
+area_corrected,full_core,Yosys_XC7,technology_mapped_not_routed,42279,,13272,389,11,0,0,0,4093,4151
+area_corrected,matrix,Yosys_XC7,technology_mapped_not_routed,16360,,4123,344,11,0,0,0,,
+area_corrected_single_prefetch,full_core,Verilator,RTL_simulation_only,,,,,,,,,5740,5798

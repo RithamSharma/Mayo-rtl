@@ -1,0 +1,24 @@
+AES-NI enabled
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/327a2b1dbccf/mayo-benchmark/sources/r3/build_opt_aes
+[ 55%] Built target mayo_common_test
+[ 88%] Built target mayo_1_test
+[100%] Built target mayo_test_kat_MAYO_1
+[ 66%] Built target mayo_common_sys
+[100%] Built target mayo_1
+[ 50%] Built target mayo_common_test
+[ 80%] Built target mayo_2_test
+[100%] Built target mayo_test_kat_MAYO_2
+[ 66%] Built target mayo_common_sys
+[100%] Built target mayo_2
+[ 50%] Built target mayo_common_test
+[ 80%] Built target mayo_3_test
+[100%] Built target mayo_test_kat_MAYO_3
+[ 60%] Built target mayo_common_sys
+[100%] Built target mayo_3
+[ 55%] Built target mayo_common_test
+[ 88%] Built target mayo_5_test
+[100%] Built target mayo_test_kat_MAYO_5
+[ 66%] Built target mayo_common_sys
+[100%] Built target mayo_5

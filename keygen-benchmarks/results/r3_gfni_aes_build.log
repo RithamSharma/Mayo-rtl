@@ -1,0 +1,47 @@
+AES-NI enabled
+Building for gfni (AVX-512 + GFNI)
+-- Configuring done (0.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /workspace/scratch/327a2b1dbccf/mayo-benchmark/sources/r3/build_gfni_aes
+[ 55%] Built target mayo_common_test
+[ 88%] Built target mayo_1_test
+[100%] Built target mayo_test_kat_MAYO_1
+[ 66%] Built target mayo_common_sys
+[100%] Built target mayo_1
+[ 50%] Built target mayo_common_test
+[ 80%] Built target mayo_2_test
+[100%] Built target mayo_test_kat_MAYO_2
+[ 66%] Built target mayo_common_sys
+[ 77%] Building C object src/CMakeFiles/mayo_2.dir/mayo.c.o
+[ 77%] Linking C static library libmayo_2.a
+[100%] Built target mayo_2
+[ 50%] Built target mayo_common_test
+[ 60%] Building C object src/CMakeFiles/mayo_3_test.dir/mayo.c.o
+[ 70%] Building C object src/CMakeFiles/mayo_3_test.dir/params.c.o
+[ 70%] Building C object src/CMakeFiles/mayo_3_test.dir/arithmetic.c.o
+[ 80%] Linking C static library libmayo_3_test.a
+[ 80%] Built target mayo_3_test
+[ 90%] Building C object test/CMakeFiles/mayo_test_kat_MAYO_3.dir/test_kat.c.o
+[100%] Linking C executable mayo_test_kat_MAYO_3
+[100%] Built target mayo_test_kat_MAYO_3
+[ 60%] Built target mayo_common_sys
+[ 70%] Building C object src/CMakeFiles/mayo_3.dir/mayo.c.o
+[ 90%] Building C object src/CMakeFiles/mayo_3.dir/params.c.o
+[ 90%] Building C object src/CMakeFiles/mayo_3.dir/arithmetic.c.o
+[100%] Linking C static library libmayo_3.a
+[100%] Built target mayo_3
+[ 55%] Built target mayo_common_test
+[ 77%] Building C object src/CMakeFiles/mayo_5_test.dir/params.c.o
+[ 77%] Building C object src/CMakeFiles/mayo_5_test.dir/mayo.c.o
+[ 88%] Building C object src/CMakeFiles/mayo_5_test.dir/arithmetic.c.o
+[ 88%] Linking C static library libmayo_5_test.a
+[ 88%] Built target mayo_5_test
+[ 88%] Building C object test/CMakeFiles/mayo_test_kat_MAYO_5.dir/test_kat.c.o
+[100%] Linking C executable mayo_test_kat_MAYO_5
+[100%] Built target mayo_test_kat_MAYO_5
+[ 66%] Built target mayo_common_sys
+[ 66%] Building C object src/CMakeFiles/mayo_5.dir/mayo.c.o
+[ 88%] Building C object src/CMakeFiles/mayo_5.dir/params.c.o
+[ 88%] Building C object src/CMakeFiles/mayo_5.dir/arithmetic.c.o
+[100%] Linking C static library libmayo_5.a
+[100%] Built target mayo_5

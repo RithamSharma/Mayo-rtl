@@ -1,0 +1,4 @@
+Verilator 5.49 wheel (development build), C++20; assertions enabled.
+Yosys 0.71 YoWASP (WASI). Vivado 2026.1 not installed; no board accessible.
+RTL test fixtures are public KAT or deterministic differential seeds.
+The baseline archive and user Vivado reports are unmodified.

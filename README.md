@@ -1,3 +1,15 @@
+# MAYO FPGA KeyGen — December 2026 update
+
+The latest experiments are in **[keygen-fast](keygen-fast/)** (Round-1 MAYO1, 4,093 simulated cycles to final key byte) and **[keygen-benchmarks](keygen-benchmarks/)** (reproducible baseline/optimized comparison, software results and routed evidence).
+
+- [Area-corrected RTL, verification and Vivado instructions](keygen-fast/README.md)
+- [Physical timing harness and instructions](keygen-benchmarks/hardware/PHYSICAL_BENCHMARK.md)
+- [Round-3 MAYO2 RAM correction and KAT results](keygen-benchmarks/hardware/r3_mayo2_ram_fix/README.md)
+
+The Round-1 and Round-3 profiles are distinct workloads. A positive setup slack alone does not establish timing closure; see the included reports and verification boundaries. The previous hardware-reference implementation remains below.
+
+---
+
 # MAYO Hardware Reference Architecture
 
 Synthesizable SystemVerilog building blocks for the architecture in Figure 1

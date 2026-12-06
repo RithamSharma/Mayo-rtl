@@ -1,0 +1,3 @@
+case,cycles,aes_cycles,mm1_cycles,mm2_cycles,stalls,done_cycles,producer_stall_cycles
+official_kat_0,53594,52210,2175,522,0,53652,47839
+official_kat_1,53594,52210,2175,522,0,53652,47839

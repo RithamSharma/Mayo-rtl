@@ -1,0 +1,46 @@
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/cc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/327a2b1dbccf/mayo-benchmark/sources/r2/build_ref_noaes
+[  7%] Building C object src/CMakeFiles/mayo_common_test.dir/common/aes_c.c.o
+[ 15%] Building C object src/CMakeFiles/mayo_common_test.dir/common/randombytes_ctrdrbg.c.o
+[ 23%] Building C object src/CMakeFiles/mayo_common_test.dir/common/aes128ctr.c.o
+[ 30%] Building C object src/CMakeFiles/mayo_common_test.dir/common/aes_neon.c.o
+[ 38%] Building C object src/CMakeFiles/mayo_common_test.dir/common/fips202.c.o
+[ 46%] Building C object src/CMakeFiles/mayo_common_test.dir/common/mem.c.o
+[ 53%] Linking C static library libmayo_common_test.a
+[ 53%] Built target mayo_common_test
+[ 61%] Building C object src/CMakeFiles/mayo_test.dir/params.c.o
+[ 69%] Building C object src/CMakeFiles/mayo_test.dir/arithmetic.c.o
+[ 76%] Building C object src/CMakeFiles/mayo_test.dir/mayo.c.o
+[ 84%] Linking C static library libmayo_test.a
+[ 84%] Built target mayo_test
+[ 92%] Building C object test/CMakeFiles/mayo_test_kat.dir/test_kat.c.o
+[100%] Linking C executable mayo_test_kat
+[100%] Built target mayo_test_kat
+[  9%] Building C object src/CMakeFiles/mayo_common_sys.dir/common/randombytes_system.c.o
+[ 18%] Building C object src/CMakeFiles/mayo_common_sys.dir/common/aes_c.c.o
+[ 27%] Building C object src/CMakeFiles/mayo_common_sys.dir/common/aes_neon.c.o
+[ 36%] Building C object src/CMakeFiles/mayo_common_sys.dir/common/aes128ctr.c.o
+[ 45%] Building C object src/CMakeFiles/mayo_common_sys.dir/common/fips202.c.o
+[ 54%] Building C object src/CMakeFiles/mayo_common_sys.dir/common/mem.c.o
+[ 63%] Linking C static library libmayo_common_sys.a
+[ 63%] Built target mayo_common_sys
+[ 72%] Building C object src/CMakeFiles/mayo.dir/mayo.c.o
+[ 81%] Building C object src/CMakeFiles/mayo.dir/params.c.o
+[ 90%] Building C object src/CMakeFiles/mayo.dir/arithmetic.c.o
+[100%] Linking C static library libmayo.a
+[100%] Built target mayo

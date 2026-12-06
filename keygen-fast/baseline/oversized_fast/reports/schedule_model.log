@@ -1,0 +1,4 @@
+No stall: core scheduling cycles 2767 serializer cycles 1192 peak FIFO 4 AES pipeline stall cycles 567
+PASS all 108 official/differential keys using scheduled dual AES pairs and banked MM2
+PASS 8 randomized upstream/consumer stall + output stall trials
+PASS exact counter coverage, canonical CTR byte comparison, in-order FIFO, no pending same-address bank writes, upper triangle encoding

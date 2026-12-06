@@ -1,0 +1,3 @@
+design,revision,parameter,part,target_MHz,LUT_total,LUT_logic,LUT_memory,FF,BRAM36_equiv,DSP,cycles_final_byte,cycles_done,WNS_ns,TNS_ns,setup_fail,WHS_ns,THS_ns,hold_fail,routing_errors,unconstrained_internal
+baseline,R1,MAYO1,xc7k325tffg900-2,100,16367,12947,3420,9911,5,0,108786,109250,1.631,0,0,-0.215,-568.396,5993,0,0
+fast,R1,MAYO1,xc7k325tffg900-2,100,31073,30809,264,11072,32,0,4093,4151,1.201,0,0,-0.215,-119.204,1025,0,0

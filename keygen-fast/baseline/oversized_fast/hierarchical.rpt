@@ -1,0 +1,59 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Sat Dec  5 15:26:28 2026
+| Host         : ritham-omenlaptop15ek0xxx running 64-bit Garuda Linux Temeraire
+| Command      : report_utilization -hierarchical -file hierarchical.rpt
+| Design       : mayo_keygen_fast_top
+| Device       : xc7k325tffg900-2
+| Speed File   : -2
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------+---------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|            Instance           |        Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------------+---------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| mayo_keygen_fast_top          |               (top) |     223375 |     221735 |    1640 |    0 | 13274 |      0 |      0 |          0 |
+|   (mayo_keygen_fast_top)      |               (top) |        524 |        524 |       0 |    0 |   807 |      0 |      0 |          0 |
+|   fifo                        |         stream_fifo |       1235 |       1059 |     176 |    0 |     7 |      0 |      0 |          0 |
+|   hash                        |       shake256_seed |       3638 |       3638 |       0 |    0 |  3592 |      0 |      0 |          0 |
+|   matrix                      |  mayo_matrix_engine |     202729 |     201265 |    1464 |    0 |  4299 |      0 |      0 |          0 |
+|     (matrix)                  |  mayo_matrix_engine |      67341 |      67253 |      88 |    0 |  2251 |      0 |      0 |          0 |
+|     al[0].mac                 |     gf16_vector_mac |        548 |        548 |       0 |    0 |     0 |      0 |      0 |          0 |
+|     al[1].mac                 |  gf16_vector_mac_20 |        530 |        530 |       0 |    0 |     0 |      0 |      0 |          0 |
+|     al[2].mac                 |  gf16_vector_mac_21 |        262 |        262 |       0 |    0 |     0 |      0 |      0 |          0 |
+|     al[3].mac                 |  gf16_vector_mac_22 |        520 |        520 |       0 |    0 |     0 |      0 |      0 |          0 |
+|     al[4].mac                 |  gf16_vector_mac_23 |        520 |        520 |       0 |    0 |     0 |      0 |      0 |          0 |
+|     al[5].mac                 |  gf16_vector_mac_24 |        513 |        513 |       0 |    0 |     0 |      0 |      0 |          0 |
+|     al[6].mac                 |  gf16_vector_mac_25 |        512 |        512 |       0 |    0 |     0 |      0 |      0 |          0 |
+|     al[7].mac                 |  gf16_vector_mac_26 |        512 |        512 |       0 |    0 |     0 |      0 |      0 |          0 |
+|     bank[0].mem               |    accumulator_bank |       2837 |       2665 |     172 |    0 |   256 |      0 |      0 |          0 |
+|     bank[1].mem               | accumulator_bank_27 |       2068 |       1896 |     172 |    0 |   256 |      0 |      0 |          0 |
+|     bank[2].mem               | accumulator_bank_28 |       2385 |       2213 |     172 |    0 |   256 |      0 |      0 |          0 |
+|     bank[3].mem               | accumulator_bank_29 |      36348 |      36176 |     172 |    0 |   256 |      0 |      0 |          0 |
+|     bank[4].mem               | accumulator_bank_30 |      33918 |      33746 |     172 |    0 |   256 |      0 |      0 |          0 |
+|     bank[5].mem               | accumulator_bank_31 |      27506 |      27334 |     172 |    0 |   256 |      0 |      0 |          0 |
+|     bank[6].mem               | accumulator_bank_32 |      24045 |      23873 |     172 |    0 |   256 |      0 |      0 |          0 |
+|     bank[7].mem               | accumulator_bank_33 |       2364 |       2192 |     172 |    0 |   256 |      0 |      0 |          0 |
+|   producer                    |  coefficient_stream |      15249 |      15249 |       0 |    0 |  4569 |      0 |      0 |          0 |
+|     (producer)                |  coefficient_stream |        145 |        145 |       0 |    0 |    38 |      0 |      0 |          0 |
+|     dual.e0                   |    aes_block_engine |       7283 |       7283 |       0 |    0 |  1562 |      0 |      0 |          0 |
+|       (dual.e0)               |    aes_block_engine |       7155 |       7155 |       0 |    0 |  1562 |      0 |      0 |          0 |
+|       pipe.stage[10].round_fn |        aes_round_10 |        128 |        128 |       0 |    0 |     0 |      0 |      0 |          0 |
+|     dual.e1                   |  aes_block_engine_0 |       7285 |       7285 |       0 |    0 |  1419 |      0 |      0 |          0 |
+|       (dual.e1)               |  aes_block_engine_0 |       7157 |       7157 |       0 |    0 |  1419 |      0 |      0 |          0 |
+|       pipe.stage[10].round_fn |           aes_round |        128 |        128 |       0 |    0 |     0 |      0 |      0 |          0 |
+|     expand                    |      aes_key_expand |        536 |        536 |       0 |    0 |  1550 |      0 |      0 |          0 |
+|       (expand)                |      aes_key_expand |        504 |        504 |       0 |    0 |  1550 |      0 |      0 |          0 |
++-------------------------------+---------------------+------------+------------+---------+------+-------+--------+--------+------------+
+
+

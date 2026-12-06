@@ -1,0 +1,9 @@
+PASS matrix identity: zero
+PASS matrix identity: ones
+PASS matrix identity: max
+PASS matrix identity: identity
+PASS matrix identity: diagonal
+PASS matrix identity: first
+PASS matrix identity: last
+PASS matrix identity: random
+PASS 36 distinct triangular addresses and 4350 AES counters

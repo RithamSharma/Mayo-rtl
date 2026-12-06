@@ -1,0 +1,8 @@
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/327a2b1dbccf/mayo-benchmark/sources/r3/build_ref_noaes
+[ 53%] Built target mayo_common_test
+[ 84%] Built target mayo_test
+[100%] Built target mayo_test_kat
+[ 63%] Built target mayo_common_sys
+[100%] Built target mayo

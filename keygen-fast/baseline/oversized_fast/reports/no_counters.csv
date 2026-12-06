@@ -1,0 +1,3 @@
+case,cycles,aes_cycles,mm1_cycles,mm2_cycles,stalls,done_cycles,producer_stall_cycles
+official_kat_0,0,0,0,0,0,4151,0
+official_kat_1,0,0,0,0,0,4151,0

@@ -1,0 +1,252 @@
+--- ../mayo-benchmark/hardware/r3_mayo2/mayo_p3_engine.sv	2026-12-05 17:10:36.777876014 +0530
++++ mayo_p3_engine.sv	2026-12-05 17:55:10.761589819 +0530
+@@ -25,22 +25,110 @@
+     localparam int unsigned LINEAR_VECTORS = MAYO_V * MAYO_O;
+     localparam int unsigned FULL_VECTORS = MAYO_O * MAYO_O;
+ 
+-    typedef enum logic [3:0] {
++    typedef enum logic [4:0] {
+         IDLE,
+         CLEAR,
+         START_COEFFICIENTS,
+         READ_P1,
++        READ_P1_ACC,
+         ACCUMULATE_P1,
+         READ_P2,
++        READ_P2_ACC,
++        ACCUMULATE_P2,
++        READ_FULL,
+         COMPUTE_FULL,
++        OUTPUT_READ_A,
++        OUTPUT_READ_B,
++        OUTPUT_CAPTURE,
+         EMIT_P3,
+         FINISH
+     } state_t;
+ 
+     state_t state;
+-    gf16_t oil [0:LINEAR_VECTORS-1];
+-    mvec_t p1o_plus_p2 [0:LINEAR_VECTORS-1];
+-    mvec_t full [0:FULL_VECTORS-1];
++    // These arrays have no asynchronous reset. Each memory is written through
++    // one synchronous port; linear/full reads are registered. The CLEAR state
++    // explicitly initializes every accumulator before any read can occur.
++    (* ram_style = "distributed" *) gf16_t oil [0:LINEAR_VECTORS-1];
++    (* ram_style = "block" *) mvec_t p1o_plus_p2 [0:LINEAR_VECTORS-1];
++    (* ram_style = "block" *) mvec_t full [0:FULL_VECTORS-1];
++    localparam int LA = $clog2(LINEAR_VECTORS);
++    localparam int FA = $clog2(FULL_VECTORS);
++    logic linear_we, linear_re, full_we, full_re;
++    logic [LA-1:0] linear_addr, oil_addr;
++    logic [FA-1:0] full_addr;
++    mvec_t linear_wdata, linear_q, full_wdata, full_q;
++    mvec_t first_output, p2_coefficient;
++    gf16_t oil_q;
++    // Synchronous single-port RAM templates: read OR write per memory per
++    // edge. No reset on either the array or the RAM read register; no reliance
++    // on device-specific read-during-write behavior.
++    always_ff @(posedge clk) begin
++        if (linear_we) p1o_plus_p2[linear_addr] <= linear_wdata;
++        else if (linear_re) linear_q <= p1o_plus_p2[linear_addr];
++    end
++    always_ff @(posedge clk) begin
++        if (full_we) full[full_addr] <= full_wdata;
++        else if (full_re) full_q <= full[full_addr];
++    end
++    // Oil uses a small distributed RAM with exactly one write port.
++    always_ff @(posedge clk)
++        if (rst_n && state == IDLE && oil_write_valid)
++            oil[oil_write_index] <= oil_write_data;
++    assign oil_q = oil[oil_addr];
++    // One address multiplexor and one write-data multiplexor per RAM.
++    // Every address is in range in the states that enable its port.
++    always_comb begin
++        linear_we = 0; linear_re = 0; linear_addr = '0; linear_wdata = '0;
++        full_we = 0; full_re = 0; full_addr = '0; full_wdata = '0;
++        oil_addr = '0;
++        if (rst_n) begin
++            case (state)
++                CLEAR: begin
++                    linear_we = 1; linear_addr = clear_index;
++                    if (clear_index < FULL_VECTORS) begin
++                        full_we = 1; full_addr = FA'(clear_index);
++                    end
++                end
++                READ_P1_ACC, ACCUMULATE_P1: begin
++                    linear_addr = LA'(int'(p1_row)*MAYO_O + int'(oil_col));
++                    oil_addr = LA'(int'(p1_col)*MAYO_O + int'(oil_col));
++                    if (state == READ_P1_ACC) linear_re = 1;
++                    else begin
++                        linear_we = 1;
++                        linear_wdata = linear_q ^ mvec_mul(p1_coefficient, oil_q);
++                    end
++                end
++                READ_P2_ACC, ACCUMULATE_P2: begin
++                    linear_addr = LA'(int'(p2_row)*MAYO_O + int'(p2_col));
++                    if (state == READ_P2_ACC) linear_re = 1;
++                    else begin
++                        linear_we = 1;
++                        linear_wdata = linear_q ^ p2_coefficient;
++                    end
++                end
++                READ_FULL, COMPUTE_FULL: begin
++                    linear_addr = LA'(int'(source_row)*MAYO_O + int'(full_col));
++                    full_addr = FA'(int'(full_row)*MAYO_O + int'(full_col));
++                    oil_addr = LA'(int'(source_row)*MAYO_O + int'(full_row));
++                    if (state == READ_FULL) begin
++                        linear_re = 1; full_re = 1;
++                    end else begin
++                        full_we = 1;
++                        full_wdata = full_q ^ mvec_mul(linear_q, oil_q);
++                    end
++                end
++                OUTPUT_READ_A: begin
++                    full_re = 1;
++                    full_addr = FA'(int'(output_row)*MAYO_O + int'(output_col));
++                end
++                OUTPUT_READ_B: begin
++                    full_re = 1;
++                    full_addr = FA'(int'(output_col)*MAYO_O + int'(output_row));
++                end
++                default: begin end
++            endcase
++        end
++    end
+ 
+     logic [$clog2(LINEAR_VECTORS)-1:0] clear_index;
+     logic [$clog2(MAYO_V)-1:0] p1_row;
+@@ -64,8 +152,7 @@
+     assign coefficient_start = state == START_COEFFICIENTS;
+     assign coefficient_ready = state == READ_P1 || state == READ_P2;
+     assign p3_valid = state == EMIT_P3;
+-    assign p3_data = full[output_row*MAYO_O + output_col]
+-        ^ ((output_row == output_col) ? '0 : full[output_col*MAYO_O + output_row]);
++    // p3_data is latched before EMIT_P3 and holds during output backpressure.
+ 
+     mayo_coefficient_stream coefficient_expander (
+         .clk(clk),
+@@ -94,12 +181,12 @@
+             output_col <= '0;
+             p3_index <= '0;
+             p1_coefficient <= '0;
++            p2_coefficient <= '0;
++            first_output <= '0;
++            p3_data <= '0;
+             done <= 1'b0;
+         end else begin
+             done <= 1'b0;
+-            if (state == IDLE && oil_write_valid) begin
+-                oil[oil_write_index] <= oil_write_data;
+-            end
+ 
+             case (state)
+                 IDLE: begin
+@@ -110,10 +197,6 @@
+                 end
+ 
+                 CLEAR: begin
+-                    p1o_plus_p2[clear_index] <= '0;
+-                    if (clear_index < FULL_VECTORS) begin
+-                        full[clear_index[$clog2(FULL_VECTORS)-1:0]] <= '0;
+-                    end
+                     if (clear_index == LINEAR_VECTORS - 1) begin
+                         p1_row <= '0;
+                         p1_col <= '0;
+@@ -129,14 +212,13 @@
+                     if (coefficient_valid) begin
+                         p1_coefficient <= coefficient;
+                         oil_col <= '0;
+-                        state <= ACCUMULATE_P1;
++                        state <= READ_P1_ACC;
+                     end
+                 end
+ 
++                // Registered accumulator read, then XOR-product writeback.
++                READ_P1_ACC: state <= ACCUMULATE_P1;
+                 ACCUMULATE_P1: begin
+-                    p1o_plus_p2[p1_row*MAYO_O + oil_col] <=
+-                        p1o_plus_p2[p1_row*MAYO_O + oil_col]
+-                        ^ mvec_mul(p1_coefficient, oil[p1_col*MAYO_O + oil_col]);
+                     if (oil_col == MAYO_O - 1) begin
+                         if (p1_row == MAYO_V - 1 && p1_col == MAYO_V - 1) begin
+                             p2_row <= '0;
+@@ -153,34 +235,35 @@
+                         end
+                     end else begin
+                         oil_col <= oil_col + 1'b1;
++                        state <= READ_P1_ACC;
+                     end
+                 end
+ 
+                 READ_P2: begin
+                     if (coefficient_valid) begin
+-                        p1o_plus_p2[p2_row*MAYO_O + p2_col] <=
+-                            p1o_plus_p2[p2_row*MAYO_O + p2_col] ^ coefficient;
++                        p2_coefficient <= coefficient;
++                        state <= READ_P2_ACC;
++                    end
++                end
++                READ_P2_ACC: state <= ACCUMULATE_P2;
++                ACCUMULATE_P2: begin
++                        state <= READ_P2;
+                         if (p2_row == MAYO_V - 1 && p2_col == MAYO_O - 1) begin
+                             source_row <= '0;
+                             full_row <= '0;
+                             full_col <= '0;
+-                            state <= COMPUTE_FULL;
++                            state <= READ_FULL;
+                         end else if (p2_col == MAYO_O - 1) begin
+                             p2_row <= p2_row + 1'b1;
+                             p2_col <= '0;
+                         end else begin
+                             p2_col <= p2_col + 1'b1;
+                         end
+-                    end
+                 end
+ 
++                READ_FULL: state <= COMPUTE_FULL;
+                 COMPUTE_FULL: begin
+-                    full[full_row*MAYO_O + full_col] <=
+-                        full[full_row*MAYO_O + full_col]
+-                        ^ mvec_mul(
+-                            p1o_plus_p2[source_row*MAYO_O + full_col],
+-                            oil[source_row*MAYO_O + full_row]
+-                        );
++                    state <= READ_FULL;
+                     if (full_col == MAYO_O - 1) begin
+                         full_col <= '0;
+                         if (full_row == MAYO_O - 1) begin
+@@ -189,7 +272,7 @@
+                                 output_row <= '0;
+                                 output_col <= '0;
+                                 p3_index <= '0;
+-                                state <= EMIT_P3;
++                                state <= OUTPUT_READ_A;
+                             end else begin
+                                 source_row <= source_row + 1'b1;
+                             end
+@@ -201,12 +284,24 @@
+                     end
+                 end
+ 
++                // Upper(C) is C_ij ^ C_ji for i != j; diagonal is C_ii.
++                // Two registered reads avoid asynchronous multiport memories.
++                OUTPUT_READ_A: state <= OUTPUT_READ_B;
++                OUTPUT_READ_B: begin
++                    first_output <= full_q;
++                    state <= OUTPUT_CAPTURE;
++                end
++                OUTPUT_CAPTURE: begin
++                    p3_data <= first_output ^ ((output_row == output_col) ? '0 : full_q);
++                    state <= EMIT_P3;
++                end
+                 EMIT_P3: begin
+                     if (p3_ready) begin
+                         if (output_row == MAYO_O - 1 && output_col == MAYO_O - 1) begin
+                             state <= FINISH;
+                         end else begin
+                             p3_index <= p3_index + 1'b1;
++                            state <= OUTPUT_READ_A;
+                             if (output_col == MAYO_O - 1) begin
+                                 output_row <= output_row + 1'b1;
+                                 output_col <= output_row + 1'b1;

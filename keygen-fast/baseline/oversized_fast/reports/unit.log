@@ -1,0 +1,4 @@
+PASS 256 GF multiplications, 4096 MAC cases per variant
+PASS all 256 bitslice positions
+PASS FIPS-197 round keys and SHAKE256 248-byte oracle (held output)
+PASS 256 AES blocks across 4 keys with random in/out stalls and reset flush

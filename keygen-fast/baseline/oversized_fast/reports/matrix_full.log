@@ -1,0 +1,8 @@
+PASS zero: 58 complete B rows, all 36 P3 words, 3241 cycles with input gaps
+PASS ones: 58 complete B rows, all 36 P3 words, 3184 cycles with input gaps
+PASS max: 58 complete B rows, all 36 P3 words, 3180 cycles with input gaps
+PASS identity: 58 complete B rows, all 36 P3 words, 3252 cycles with input gaps
+PASS diagonal: 58 complete B rows, all 36 P3 words, 3243 cycles with input gaps
+PASS first: 58 complete B rows, all 36 P3 words, 3200 cycles with input gaps
+PASS last: 58 complete B rows, all 36 P3 words, 3265 cycles with input gaps
+PASS random: 58 complete B rows, all 36 P3 words, 3235 cycles with input gaps

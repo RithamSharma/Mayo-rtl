@@ -1,0 +1,12 @@
+Corrected full core: 4093 cycles to final accepted byte; 4151 incl scrub.
+Native XC7 mapping: 42,279 logic LUT primitives, 13,272 FF, 389 RAM32M,
+11 RAM64M, zero BRAM/DSP; check zero problems. Not a routed Vivado result.
+Old Vivado hierarchy: 223,375 total LUT, 221,735 logic LUT; failed placement.
+Matrix: old 202,729 total LUT (Vivado); new 16,360 logic LUT primitives
+(Yosys matrix-only), 4,123 FF. Tools not equivalent; no exact reduction asserted.
+All 108 byte-exact transactions +16 randomized stalls for dual and single prefetch.
+Reset abort/recovery at eight points; five standalone geometries x eight
+artificial matrix cases, all intermediate rows and P3 words matched.
+Single prefetch: 5740 cycles / 5798 incl scrub, mapping not performed.
+Prior 22-variant results archived; corrected design not tested across all combinations.
+Only RTL file changed: rtl/mayo_matrix_engine.sv.
